@@ -1,7 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { computeCpcbAqi, windToUV, windDirLabel } from './aqi.mjs';
 import { evaluateLiveModels } from './ml.mjs';
 import { fetchSentinel5POverpasses, getGibsLayers } from './satellite.mjs';
@@ -917,7 +917,8 @@ function sendJson(res, status, obj) {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
   });
   res.end(body);
 }
@@ -949,9 +950,11 @@ function serveStatic(req, res, pathname) {
   fs.createReadStream(filePath).pipe(res);
 }
 
-const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
-  const { pathname, searchParams } = url;
+export async function handleApiRequest(req, res) {
+  const url = new URL(req.url || '/', `http://${req.headers?.host || 'localhost'}`);
+  const { searchParams } = url;
+  const rewrittenPath = searchParams.get('__path');
+  const pathname = (rewrittenPath || url.pathname || '/').replace(/\/+$/, '') || '/';
 
   if (req.method === 'OPTIONS') {
     res.writeHead(204, {
@@ -969,8 +972,13 @@ const server = http.createServer(async (req, res) => {
 
   try {
     if (pathname === '/api/health') {
+      if (req.method !== 'GET') {
+        sendJson(res, 405, { error: `Method ${req.method} not allowed on ${pathname}` });
+        return;
+      }
       sendJson(res, 200, {
         status: 'ok',
+        runtime: process.env.VERCEL ? 'vercel-serverless' : 'node-http',
         uptimeSec: Math.round(process.uptime()),
         cacheEntries: Array.from(cache.keys()),
         scopes: Object.keys(SCOPES),
@@ -985,6 +993,10 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/aqi') {
+      if (req.method !== 'GET') {
+        sendJson(res, 405, { error: `Method ${req.method} not allowed on ${pathname}` });
+        return;
+      }
       const om = await fetchOpenMeteoBundle(scope, force);
       const { hchoDailyRecords, dailyPrecip, ...rest } = om;
       sendJson(res, 200, rest);
@@ -992,6 +1004,10 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/wind') {
+      if (req.method !== 'GET') {
+        sendJson(res, 405, { error: `Method ${req.method} not allowed on ${pathname}` });
+        return;
+      }
       const om = await fetchOpenMeteoBundle(scope, force);
       sendJson(res, 200, {
         scope: om.scope,
@@ -1006,18 +1022,30 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/fires-hcho') {
+      if (req.method !== 'GET') {
+        sendJson(res, 405, { error: `Method ${req.method} not allowed on ${pathname}` });
+        return;
+      }
       const payload = await getFiresAndHcho(scope, force);
       sendJson(res, 200, payload);
       return;
     }
 
     if (pathname === '/api/cities') {
+      if (req.method !== 'GET') {
+        sendJson(res, 405, { error: `Method ${req.method} not allowed on ${pathname}` });
+        return;
+      }
       const payload = await getCitiesSnapshot(force);
       sendJson(res, 200, payload);
       return;
     }
 
     if (pathname === '/api/satellite') {
+      if (req.method !== 'GET') {
+        sendJson(res, 405, { error: `Method ${req.method} not allowed on ${pathname}` });
+        return;
+      }
       const sc = SCOPES[scope] || SCOPES.punjab;
       const cacheKey = `s5p:${sc.id}`;
       const hit = getCached(cacheKey, force);
@@ -1031,30 +1059,47 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    if (pathname === '/api/ground-stations/upload' && req.method === 'POST') {
-      let body = '';
-      for await (const chunk of req) {
-        body += chunk;
-        if (body.length > 2 * 1024 * 1024) break;
-      }
-      const parsed = JSON.parse(body || '{}');
-      const stations = parseCpcbCsvText(parsed.csvText || '', parsed.filename || 'Uploaded CPCB CSV');
-      if (!stations.length) {
-        sendJson(res, 400, { error: 'No valid rows found. CSV must include lat/latitude and lon/longitude columns.' });
+    if (pathname === '/api/ground-stations/upload') {
+      if (req.method === 'POST') {
+        let parsed = {};
+        if (req.body && typeof req.body === 'object') {
+          parsed = req.body;
+        } else {
+          let body = '';
+          for await (const chunk of req) {
+            body += chunk;
+            if (body.length > 2 * 1024 * 1024) break;
+          }
+          try {
+            parsed = JSON.parse(body || '{}');
+          } catch {
+            sendJson(res, 400, { error: 'Invalid JSON request body.' });
+            return;
+          }
+        }
+        const stations = parseCpcbCsvText(parsed.csvText || '', parsed.filename || 'Uploaded CPCB CSV');
+        if (!stations.length) {
+          sendJson(res, 400, { error: 'No valid rows found. CSV must include lat/latitude and lon/longitude columns.' });
+          return;
+        }
+        uploadedGroundStations = stations;
+        sendJson(res, 200, { status: 'ok', count: stations.length, sample: stations.slice(0, 3) });
         return;
       }
-      uploadedGroundStations = stations;
-      sendJson(res, 200, { status: 'ok', count: stations.length, sample: stations.slice(0, 3) });
-      return;
-    }
-
-    if (pathname === '/api/ground-stations/upload' && req.method === 'DELETE') {
-      uploadedGroundStations = [];
-      sendJson(res, 200, { status: 'cleared' });
+      if (req.method === 'DELETE') {
+        uploadedGroundStations = [];
+        sendJson(res, 200, { status: 'cleared' });
+        return;
+      }
+      sendJson(res, 405, { error: `Method ${req.method} not allowed on ${pathname}` });
       return;
     }
 
     if (pathname === '/api/ground-stations') {
+      if (req.method !== 'GET') {
+        sendJson(res, 405, { error: `Method ${req.method} not allowed on ${pathname}` });
+        return;
+      }
       const sc = SCOPES[scope] || SCOPES.punjab;
       const om = await fetchOpenMeteoBundle(sc.id, false);
       const { latMin, latMax, lonMin, lonMax } = sc.bounds;
@@ -1115,6 +1160,10 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/export') {
+      if (req.method !== 'GET') {
+        sendJson(res, 405, { error: `Method ${req.method} not allowed on ${pathname}` });
+        return;
+      }
       const fmt = searchParams.get('format') === 'geojson' ? 'geojson' : 'csv';
       const om = await fetchOpenMeteoBundle(scope, false);
       const stamp = new Date().toISOString().slice(0, 10);
@@ -1139,6 +1188,10 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/overview') {
+      if (req.method !== 'GET') {
+        sendJson(res, 405, { error: `Method ${req.method} not allowed on ${pathname}` });
+        return;
+      }
       const [om, fh] = await Promise.all([
         fetchOpenMeteoBundle(scope, force),
         getFiresAndHcho(scope, force),
@@ -1163,7 +1216,7 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    if (pathname.startsWith('/api/')) {
+    if (pathname.startsWith('/api')) {
       sendJson(res, 404, { error: `Unknown endpoint: ${pathname}` });
       return;
     }
@@ -1177,9 +1230,13 @@ const server = http.createServer(async (req, res) => {
       timestamp: new Date().toISOString(),
     });
   }
-});
+}
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`SkyAQI Live API server running at http://localhost:${PORT}`);
-  console.log(`  Endpoints: /api/health, /api/aqi, /api/wind, /api/fires-hcho, /api/cities, /api/export, /api/overview`);
-});
+const isDirectRun = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isDirectRun && !process.env.VERCEL) {
+  const server = http.createServer(handleApiRequest);
+  server.listen(PORT, '0.0.0.0', () => {
+    console.log(`SkyAQI Live API server running at http://localhost:${PORT}`);
+    console.log(`  Endpoints: /api/health, /api/aqi, /api/wind, /api/fires-hcho, /api/cities, /api/satellite, /api/ground-stations, /api/export, /api/overview`);
+  });
+}

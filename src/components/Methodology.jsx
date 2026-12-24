@@ -35,7 +35,13 @@ export default function Methodology({ aqiData, fireData, satData, groundApi, onR
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ csvText, filename: file.name }),
       });
-      const json = await res.json();
+      const text = await res.text();
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch {
+        throw new Error(`HTTP ${res.status}: expected JSON response from upload endpoint`);
+      }
       if (!res.ok) throw new Error(json.error || 'Upload failed');
       setUploadMsg(`Loaded ${json.count} physical stations from ${file.name}`);
       await groundApi?.refetch(true);

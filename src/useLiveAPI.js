@@ -1,8 +1,10 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+
 /**
  * Fetches live JSON from the SkyAQI backend API with caching awareness,
- * manual force-refresh, error reporting, and optional auto-polling.
+ * manual force-refresh, safe non-JSON error reporting, and auto-polling.
  */
 export function useLiveAPI(url, { refreshIntervalMs = 10 * 60 * 1000 } = {}) {
   const [data, setData] = useState(null);
@@ -25,9 +27,21 @@ export function useLiveAPI(url, { refreshIntervalMs = 10 * 60 * 1000 } = {}) {
 
       try {
         const sep = url.includes('?') ? '&' : '?';
-        const target = force ? `${url}${sep}force=true` : url;
+        const fullUrl = url.startsWith('http') ? url : `${API_BASE}${url}`;
+        const target = force ? `${fullUrl}${sep}force=true` : fullUrl;
         const res = await fetch(target, { cache: 'no-store' });
-        const json = await res.json();
+        const contentType = res.headers.get('content-type') || '';
+        const text = await res.text();
+
+        let json;
+        try {
+          json = JSON.parse(text);
+        } catch {
+          throw new Error(
+            `HTTP ${res.status} (${contentType || 'unknown'}): expected JSON from ${url}, received ${text.slice(0, 80).replace(/\s+/g, ' ')}`
+          );
+        }
+
         if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
         if (mountedRef.current) {
           setData(json);
