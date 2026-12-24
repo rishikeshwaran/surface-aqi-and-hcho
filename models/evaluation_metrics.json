@@ -1,0 +1,126 @@
+{
+  "generated_at_utc": "2026-12-24T14:29:10.789069+00:00",
+  "data_provenance": "live_cams_nwp_reanalysis (punjab) \u2014 NOT INSAT-3D or physical CPCB",
+  "sample_count": 5904,
+  "station_count": 36,
+  "best_model": "xgboost",
+  "features": [
+    "aod",
+    "aod_pblh_ratio",
+    "hcho",
+    "pblh_m",
+    "temp_c",
+    "rh_pct",
+    "wind_speed_ms",
+    "wind_dir_deg",
+    "pressure_hpa",
+    "cloud_cover_pct",
+    "precip_mm",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "models": {
+    "ridge": {
+      "time_split": {
+        "rmse": 52.253,
+        "mae": 40.113,
+        "r2": 0.731,
+        "bias": -21.899,
+        "n": 1181
+      },
+      "station_group_cv": {
+        "rmse": 38.93,
+        "mae": 29.475,
+        "r2": 0.765,
+        "bias": 0.345,
+        "n": 5904
+      }
+    },
+    "random_forest": {
+      "time_split": {
+        "rmse": 61.242,
+        "mae": 43.944,
+        "r2": 0.631,
+        "bias": -29.017,
+        "n": 1181
+      },
+      "station_group_cv": {
+        "rmse": 29.28,
+        "mae": 20.6,
+        "r2": 0.867,
+        "bias": 1.115,
+        "n": 5904
+      }
+    },
+    "xgboost": {
+      "time_split": {
+        "rmse": 49.342,
+        "mae": 34.009,
+        "r2": 0.761,
+        "bias": -15.691,
+        "n": 1181
+      },
+      "station_group_cv": {
+        "rmse": 27.487,
+        "mae": 19.223,
+        "r2": 0.883,
+        "bias": 0.081,
+        "n": 5904
+      }
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "aod_pblh_ratio",
+      "importance": 46.78
+    },
+    {
+      "feature": "hcho",
+      "importance": 11.25
+    },
+    {
+      "feature": "aod",
+      "importance": 9.51
+    },
+    {
+      "feature": "pressure_hpa",
+      "importance": 5.68
+    },
+    {
+      "feature": "rh_pct",
+      "importance": 5.62
+    },
+    {
+      "feature": "pblh_m",
+      "importance": 5.15
+    },
+    {
+      "feature": "doy_sin",
+      "importance": 3.77
+    },
+    {
+      "feature": "cloud_cover_pct",
+      "importance": 2.82
+    },
+    {
+      "feature": "wind_dir_deg",
+      "importance": 2.43
+    },
+    {
+      "feature": "doy_cos",
+      "importance": 2.4
+    },
+    {
+      "feature": "precip_mm",
+      "importance": 2.16
+    },
+    {
+      "feature": "temp_c",
+      "importance": 1.61
+    },
+    {
+      "feature": "wind_speed_ms",
+      "importance": 0.81
+    }
+  ]
+}

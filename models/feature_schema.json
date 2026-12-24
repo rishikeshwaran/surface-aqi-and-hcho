@@ -1,0 +1,23 @@
+{
+  "target": "pm25",
+  "target_unit": "ug/m^3",
+  "features": [
+    "aod",
+    "aod_pblh_ratio",
+    "hcho",
+    "pblh_m",
+    "temp_c",
+    "rh_pct",
+    "wind_speed_ms",
+    "wind_dir_deg",
+    "pressure_hpa",
+    "cloud_cover_pct",
+    "precip_mm",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "best_model": "xgboost",
+  "data_provenance": "live_cams_nwp_reanalysis (punjab) \u2014 NOT INSAT-3D or physical CPCB",
+  "leakage_guard": "Excludes all ground-measured CPCB pollutants from X.",
+  "saved_at_utc": "2026-12-24T14:29:10.787891+00:00"
+}

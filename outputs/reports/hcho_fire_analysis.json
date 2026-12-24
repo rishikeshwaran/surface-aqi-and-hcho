@@ -1,0 +1,102 @@
+{
+  "available": true,
+  "generated_at_utc": "2026-12-24T14:29:10.913480+00:00",
+  "hcho_source": "Open-Meteo CAMS (Alternative to Sentinel-5P)",
+  "units": "ug/m^3",
+  "baseline": {
+    "mean": 4.919766,
+    "std": 2.821299,
+    "z_threshold": 2.0
+  },
+  "total_observations": 5904,
+  "total_hotspots_flagged": 210,
+  "wind_context": {
+    "mean_wind_speed_ms": 1.4,
+    "mean_wind_dir_deg": 184.9
+  },
+  "lag_correlations": [
+    {
+      "lag_days": 0,
+      "pearson_r_fires_vs_hcho": 0.534,
+      "n_days": 7
+    },
+    {
+      "lag_days": 1,
+      "pearson_r_fires_vs_hcho": -0.133,
+      "n_days": 6
+    },
+    {
+      "lag_days": 2,
+      "pearson_r_fires_vs_hcho": 0.318,
+      "n_days": 5
+    },
+    {
+      "lag_days": 3,
+      "pearson_r_fires_vs_hcho": 0.947,
+      "n_days": 4
+    }
+  ],
+  "daily_series": [
+    {
+      "date": "2026-12-18",
+      "mean_hcho": 3.600347222222222,
+      "hotspots": 0,
+      "cells": 864,
+      "fires": 11,
+      "total_frp_mw": 37.92
+    },
+    {
+      "date": "2026-12-19",
+      "mean_hcho": 4.467824074074074,
+      "hotspots": 4,
+      "cells": 864,
+      "fires": 12,
+      "total_frp_mw": 42.01
+    },
+    {
+      "date": "2026-12-20",
+      "mean_hcho": 4.8590277777777775,
+      "hotspots": 14,
+      "cells": 864,
+      "fires": 23,
+      "total_frp_mw": 200.28
+    },
+    {
+      "date": "2026-12-21",
+      "mean_hcho": 4.619560185185185,
+      "hotspots": 3,
+      "cells": 864,
+      "fires": 22,
+      "total_frp_mw": 70.09
+    },
+    {
+      "date": "2026-12-22",
+      "mean_hcho": 5.133449074074075,
+      "hotspots": 36,
+      "cells": 864,
+      "fires": 13,
+      "total_frp_mw": 23.18
+    },
+    {
+      "date": "2026-12-23",
+      "mean_hcho": 5.858912037037038,
+      "hotspots": 77,
+      "cells": 864,
+      "fires": 15,
+      "total_frp_mw": 71.45
+    },
+    {
+      "date": "2026-12-24",
+      "mean_hcho": 6.095138888888889,
+      "hotspots": 76,
+      "cells": 720,
+      "fires": 27,
+      "total_frp_mw": 125.92
+    }
+  ],
+  "scientific_caveats": [
+    "Statistical correlation (Pearson r) between fire counts and HCHO anomalies does NOT prove direct causation without atmospheric transport modeling (e.g. HYSPLIT back-trajectories) and chemical lifetime accounting.",
+    "Urban/industrial VOC emissions and biogenic isoprene oxidation also elevate HCHO independently of biomass burning.",
+    "Cloud cover and satellite overpass timing can cause missed fire or HCHO detections."
+  ]
+}

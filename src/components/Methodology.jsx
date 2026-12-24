@@ -1,5 +1,15 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { formatDateTimeIST } from '../utils';
+
+const PLOT_CARDS = [
+  { file: 'actual_vs_predicted_pm25.png', title: 'Actual vs. Predicted PM₂.₅' },
+  { file: 'model_rmse_mae_comparison.png', title: 'Ridge vs. RF vs. XGBoost RMSE & MAE' },
+  { file: 'feature_importance.png', title: 'Feature Importance' },
+  { file: 'timeseries_validation.png', title: 'Time-Series Validation Holdout' },
+  { file: 'spatial_prediction_error.png', title: 'Spatial Prediction Error Map' },
+  { file: 'hcho_fire_correlation.png', title: 'HCHO & NASA FIRMS Correlation' },
+  { file: 'aod_vs_predicted_pm25_maps.png', title: 'Satellite AOD vs. Predicted PM₂.₅' },
+];
 
 const SAMPLE_CPCB_CSV = `station,lat,lon,date,pm25,pm10,no2,so2,co,o3,nh3,pb
 Chennai_Velachery,12.98,80.22,2026-12-21,62,79,18,12,0.5,118,22,0.08
@@ -16,6 +26,19 @@ export default function Methodology({ aqiData, fireData, satData, groundApi, onR
   const gData = groundApi?.data;
   const fileInputRef = useRef(null);
   const [uploadMsg, setUploadMsg] = useState('');
+  const [pyMetrics, setPyMetrics] = useState(null);
+
+  useEffect(() => {
+    fetch('/data/offline_pipeline_summary.json')
+      .then(r => (r.ok ? r.json() : Promise.reject()))
+      .then(d => setPyMetrics(d.evaluation ? { ...d.evaluation, mode: d.mode } : null))
+      .catch(() => {
+        fetch('/data/model_metrics.json')
+          .then(r => (r.ok ? r.json() : null))
+          .then(d => { if (d) setPyMetrics(d); })
+          .catch(() => {});
+      });
+  }, []);
 
   const sources = [
     ...(aqiData?.sources || []),
@@ -336,6 +359,53 @@ export default function Methodology({ aqiData, fireData, satData, groundApi, onR
                     {p.status === 'live' ? '● LIVE' : '● ERR'}
                   </span>
                 </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Python Pipeline Evaluation & Scientific Plots */}
+      {pyMetrics && (
+        <div className="spec-panel" style={{ marginTop: 24 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
+            <div className="spec-title" style={{ marginBottom: 0 }}>
+              Python ML Pipeline Evaluation (Ridge · Random Forest · XGBoost)
+            </div>
+            <span className="src-badge live">
+              Provenance: {pyMetrics.data_provenance || 'training.py'}
+            </span>
+          </div>
+          <div className="model-compare-grid" style={{ marginBottom: 18 }}>
+            {Object.entries(pyMetrics.models || {}).map(([name, m]) => (
+              <div className="model-card" key={name} style={{ borderColor: name === pyMetrics.best_model ? 'rgba(0,229,204,0.55)' : 'var(--border)' }}>
+                <div className="model-card-title" style={{ color: name === pyMetrics.best_model ? 'var(--accent-cyan)' : 'var(--text-primary)' }}>
+                  {name.replace('_', ' ').toUpperCase()} {name === pyMetrics.best_model ? '★ BEST' : ''}
+                </div>
+                <div className="model-metrics-row">
+                  <div><span>RMSE</span><strong>{m.time_split?.rmse ?? '—'}</strong></div>
+                  <div><span>MAE</span><strong>{m.time_split?.mae ?? '—'}</strong></div>
+                  <div><span>R²</span><strong>{m.time_split?.r2 ?? '—'}</strong></div>
+                  <div><span>Bias</span><strong>{m.time_split?.bias ?? '—'}</strong></div>
+                </div>
+                {m.station_group_cv && (
+                  <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-secondary)' }}>
+                    Station GroupKFold RMSE: {m.station_group_cv.rmse} · R²: {m.station_group_cv.r2}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+          <div className="plots-grid">
+            {PLOT_CARDS.map(pl => (
+              <div className="plot-card" key={pl.file}>
+                <div className="plot-title">{pl.title}</div>
+                <img
+                  src={`/outputs/plots/${pl.file}`}
+                  alt={pl.title}
+                  loading="lazy"
+                  onError={e => { e.currentTarget.style.display = 'none'; }}
+                />
               </div>
             ))}
           </div>

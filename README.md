@@ -1,216 +1,120 @@
-# SkyAQI — Satellite-Based Surface AQI and HCHO Hotspot Dashboard
+# SkyAQI — Satellite-Based Surface AQI & HCHO Hotspot Intelligence
 
-A satellite-driven air-quality analytics prototype for Punjab, India. This project visualizes:
+**ISRO Bharatiya Antariksh Hackathon 2026 — Problem Statement 3**  
+Live Deployment: https://surface-aqi-and-hcho.vercel.app/
 
-- predicted surface AQI over a Punjab spatial grid
-- HCHO hotspot detection linked to possible biomass burning influence
-- fire activity timelines using NASA FIRMS-style points
-- a simplified atmospheric/transport story through animated web maps
-
-The repository combines a React + Vite frontend with generated CSV datasets and a Python training script used to build the prediction data files consumed by the app.
-
-## Project Overview
-
-This project addresses the challenge of estimating air quality where dense ground monitoring networks are absent or sparse. The system uses a demo workflow based on satellite-derived aerosol information, meteorological proxies, and grid-level pollution estimates to surface a visual AQI map and hotspot narrative for Punjab during the October–November 2023 period.
-
-The frontend is built as an interactive dashboard, not as a deployed backend service. The actual app loads prepared CSV files from `public/data/` and renders them in Leaflet-based maps.
-
-## Problem Statement
-
-Punjab experiences severe seasonal air quality deterioration during crop-residue burning periods. Ground monitoring coverage is limited, and it is hard to understand where pollution is worst, when it peaks, and how smoke-driven emissions relate to HCHO anomalies.
-
-This project attempts to provide a compact, visual, satellite-informed view of:
-
-- surface AQI patterns across Punjab,
-- likely pollution hotspots,
-- HCHO anomalies associated with fire-driven emissions,
-- and a time-based story from fire occurrence to atmospheric hotspot formation.
-
-## Objectives
-
-- Build a visual AQI estimation dashboard for Punjab.
-- Combine satellite and atmospheric indicators with a simple ML-style prediction workflow.
-- Show fire-to-HCHO progression over time using an animation panel.
-- Provide a recruiter-friendly, explainable data-science prototype.
-- Keep the project self-contained and easy to run locally.
-
-## Key Features
-
-- Surface AQI heatmap across Punjab
-- Indian AQI scale coloring and confidence visualization
-- Fire activity timeline over October–November 2023
-- HCHO hotspot detection and visual bloom by date
-- Animated wind field panel
-- Side-by-side storytelling panels for pollution and transport context
-- Data-driven frontend with static CSV inputs
-
-## Technologies Used
-
-| Category | Technology | Purpose |
-| --- | --- | --- |
-| Frontend | React 19 | UI rendering |
-| App tooling | Vite | dev server and build pipeline |
-| Mapping | Leaflet + react-leaflet | map rendering and overlays |
-| Visualization | custom SVG/canvas + Leaflet heat layers | AQI map, wind animation, markers |
-| Data parsing | Papa Parse | CSV ingestion |
-| Modeling helper | Python | training pipeline script |
-| Data science | pandas, NumPy, scikit-learn, XGBoost | feature engineering, regression model |
-
-## Project Architecture / Workflow
-
-The repository follows a lightweight architecture:
-
-1. Python script `training.py` prepares or simulates feature engineering and model outputs.
-2. It exports CSVs containing AQI predictions, HCHO hotspot data, and fire points.
-3. The frontend loads those CSV files from `public/data/`.
-4. React components render interactive maps and animated visual analyses.
-5. The app does not connect to a live backend or persistent database.
-
-## Folder Structure
-
-```text
-skyaqi-isro-bah-2026/
-├── public/
-│   └── data/
-│       ├── aqi_predictions.csv
-│       ├── fires.csv
-│       └── hcho_hotspots.csv
-├── src/
-│   ├── components/
-│   │   ├── AQIInfoPanel.jsx
-│   │   ├── AQIMap.jsx
-│   │   ├── FireHCHOMap.jsx
-│   │   ├── Methodology.jsx
-│   │   └── WindPanel.jsx
-│   ├── App.css
-│   ├── App.jsx
-│   ├── index.css
-│   ├── main.jsx
-│   ├── useCSV.js
-│   └── utils.js
-├── .gitignore
-├── .oxlintrc.json
-├── index.html
-├── package.json
-├── package-lock.json
-├── README.md
-├── training.py
-├── vite.config.js
-└── public/favicon.svg
-```
-
-## Installation and Setup
-
-This project is a JavaScript frontend and requires Node.js and npm.
-
-```bash
-# clone the repository
-# cd skyaqi-isro-bah-2026
-
-npm install
-```
-
-Optional Python dependencies for the training script:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-## How to Run the Project
-
-Start the Vite development server:
-
-```bash
-npm run dev -- --host
-```
-
-Then open the local URL shown in the terminal, typically:
-
-```text
-http://localhost:5173/
-```
-
-To build the production bundle:
-
-```bash
-npm run build
-```
-
-To preview the built app:
-
-```bash
-npm run preview -- --host
-```
-
-## Dataset Information
-
-The project loads local CSV files from `public/data/`:
-
-- `aqi_predictions.csv` — grid-based AQI predictions
-- `fires.csv` — fire event locations and dates
-- `hcho_hotspots.csv` — HCHO anomaly/hotspot records per date
-
-Important note: the repo does not include a full dataset pipeline, raw remote-data download script, or complete training archive. The frontend uses static CSVs already committed to the repo.
-
-## Model / Algorithm Details
-
-The project includes a training script, `training.py`, which:
-
-- reads satellite and station-related feature CSV inputs,
-- merges ground AQI data with model features,
-- engineers features such as wind speed, humidity, day-of-year signals, and a physics term,
-- trains an XGBoost regressor to predict PM2.5 / AQI,
-- saves `aqi_predictions.csv`, `hcho_hotspots.csv`, and `fires.csv`.
-
-This is a prototype-level predictive workflow rather than a production-ready operational model.
-
-A few important cautions:
-
-- the repository does not include a saved model artifact,
-- no explicit training/test split report file is present,
-- no deployment pipeline or inference API is implemented,
-- the app is a visual dashboard fed by generated static data.
-
-## Results and Performance
-
-The project does not include a published validation report, benchmark output file, or saved model metrics artifact. The `training.py` script prints evaluation metrics when executed, but the repository itself does not contain a final trained model or evaluation summary file.
-
-Therefore, no verified accuracy or performance score should be claimed from this repo alone.
-
-## Screenshots / Demo
-
-No screenshots or demo assets are included in the repository at the moment. If you want, add images under an `assets/` or `docs/` folder and link them below.
-
-## Future Enhancements
-
-- Replace static CSVs with a real data pipeline and API
-- Add a backend with model inference endpoints
-- Include a richer uncertainty and confidence model
-- Add a satellite source download and preprocessing module
-- Support filtering by district or date range
-- Improve documentation and add automated tests
-
-## Contributors
-
-This project currently does not specify contributor names in the repository metadata. Please add names here when ready.
-
-## License
-
-No license file has been added to this repository yet. If you want to publish or share the project publicly, choose a license and add it to the repo.
-
-## Notes for Review
-
-This repository is best understood as a compelling, visual prototype for environmental data storytelling and satellite-driven AQI analysis. It is well-suited for demonstration and portfolio presentation, but it is not a complete operational forecasting application.
-
-## Recommended Next Steps
-
-- add a real data acquisition and preprocessing pipeline,
-- add a proper dependency file for the Python training script,
-- document the exact source datasets if they are external,
-- choose and add a project license.
+SkyAQI combines a real-time **React 19 + Vite + Leaflet** web dashboard, a **Node.js / Vercel Serverless** API backend, and a **Python** satellite/ML processing pipeline (`pipeline/` + `training.py`) to estimate surface PM₂.₅ and Indian CPCB AQI across unmonitored regions, detect formaldehyde (HCHO) anomalies, and analyze biomass-burning and meteorological transport across **Punjab**, **NW India**, **Tamil Nadu**, and **All India**.
 
 ---
 
-If you want, I can also help convert this into a more polished portfolio-style README tailored for GitHub recruiters.
+## 1. Architecture
+
+```text
+├── api/index.mjs                 # Vercel serverless entrypoint -> handleApiRequest()
+├── vercel.json                   # Vercel rewrites (/api/* -> /api/index?__path=...)
+├── server/
+│   ├── index.mjs                 # Unified Node HTTP + Vercel request router & 10-min cache
+│   ├── aqi.mjs                   # Official Indian CPCB NAQI breakpoints & wind vectors
+│   ├── ml.mjs                    # Live 5-fold CV Ridge ablation (Raw vs PBLH-corrected AOD)
+│   ├── satellite.mjs             # Live ESA Copernicus Sentinel-5P catalog + NASA GIBS WMTS
+│   └── ground.mjs                # CPCB CSV parser, OpenAQ v3 & WAQI adapters, residual metrics
+├── pipeline/                     # Scientific Python satellite & ML modules
+│   ├── insat3d.py                # INSAT-3D/3DR AOD reader (.h5/.he5/.nc/.csv, QA & fill-value filtering)
+│   ├── sentinel5p.py             # Sentinel-5P L2__HCHO__ reader (.nc/.csv, qa_value>=0.5, mol/m^2)
+│   ├── cpcb.py                   # CPCB ground-truth ingestion & single-vs-complete AQI rules
+│   ├── preprocess.py             # Spatial-temporal matching, cloud filtering, data quality report
+│   ├── modeling.py               # Leakage-free Ridge, Random Forest & XGBoost + GroupKFold/TimeSplit
+│   ├── hcho_fire.py              # HCHO z-score anomalies + NASA FIRMS lag correlation & caveats
+│   └── visualize.py              # Generates 7 scientific evaluation PNG charts
+├── training.py                   # CLI orchestrator (--mode offline | --fetch-live)
+├── tests/test_pipeline.py        # Unit & integration tests (HDF5, NetCDF4, CPCB, ML, plots)
+└── src/                          # React 19 + Leaflet dashboard (4 tabs, 4 scopes)
+```
+
+---
+
+## 2. Dataset Sources & Access Requirements
+
+| Dataset | Live Web App | Offline Python Pipeline | Access / Credentials |
+| --- | --- | --- | --- |
+| **INSAT-3D AOD** | Not fabricated as live; offline outputs supported | `data/raw/insat3d/*.h5,.nc,.csv` | Free MOSDAC account (`mosdac.gov.in`) |
+| **Sentinel-5P TROPOMI L2** | Live overpass catalog (Copernicus OData, zero key) + NASA GIBS OMI/MODIS tiles | `data/raw/sentinel5p/*.nc,.csv` | Free Copernicus Data Space (`dataspace.copernicus.eu`) or GEE |
+| **Open-Meteo CAMS + Weather** | Live gridded PM₂.₅, PM₁₀, gases, AOD, HCHO, PBLH, wind, precip, cloud | `--fetch-live` mode | Zero API key required |
+| **NASA FIRMS Active Fires** | Live 7-day South Asia CSVs (NOAA-20, NOAA-21, MODIS, SNPP) | `data/raw/fire/*.csv` or `--fetch-live` | Zero API key required |
+| **CPCB Ground Truth** | 1-click CSV upload + `OPENAQ_API_KEY` / `WAQI_TOKEN` | `data/raw/cpcb/*.csv` | CPCB (`airquality.cpcb.gov.in`), OpenAQ v3, or WAQI token |
+
+---
+
+## 3. Installation & Setup
+
+```bash
+# 1. Node.js dependencies
+npm install
+
+# 2. Python scientific & ML environment
+python -m venv .venv
+.\.venv\Scripts\activate          # Windows
+pip install -r requirements.txt
+```
+
+---
+
+## 4. Exact Commands to Run
+
+### A. Run the Full-Stack Dashboard Locally
+```bash
+npm run dev
+# Opens Vite frontend at http://localhost:5173/ proxying /api/* -> http://localhost:3001/
+```
+
+### B. Run the Offline Scientific Satellite + CPCB Pipeline
+Place your downloaded files into `data/raw/insat3d/`, `data/raw/sentinel5p/`, `data/raw/cpcb/`, `data/raw/weather/`, and `data/raw/fire/`, then run:
+```bash
+.\.venv\Scripts\python.exe training.py --mode offline --data-dir ./data/raw
+```
+Outputs:
+- `data/processed/combined_training_dataset.csv`
+- `outputs/reports/data_quality_report.json` & `.md`
+- `outputs/reports/hcho_fire_analysis.json`
+- `models/pm25_best_model.pkl`, `models/feature_schema.json`, `models/evaluation_metrics.json`
+- `public/outputs/plots/*.png` (7 charts) and `public/data/offline_pipeline_summary.json`
+
+### C. Run Live CAMS + NASA FIRMS ML Training (Explicitly Labeled as CAMS/NWP)
+```bash
+.\.venv\Scripts\python.exe training.py --fetch-live --scope punjab
+```
+
+### D. Run Automated Tests & Production Build
+```bash
+.\.venv\Scripts\python.exe -m unittest tests/test_pipeline.py -v
+npm run build
+```
+
+---
+
+## 5. Deployment (Vercel + Offline Processing)
+
+Heavy HDF5/NetCDF4 satellite ingestion and XGBoost/Random Forest training run offline via `training.py` (since Vercel serverless functions have execution and bundle-size limits). Pre-computed evaluation artifacts and charts in `public/data/` and `public/outputs/plots/` are served statically alongside the live Node.js serverless API (`api/index.mjs` + `vercel.json`):
+
+```bash
+npx vercel --prod
+```
+Optional Vercel Environment Variables: `OPENAQ_API_KEY`, `WAQI_TOKEN`.
+
+---
+
+## 6. Scientific Limitations
+
+1. **CAMS vs. Satellite L2 & Physical CPCB:** When offline INSAT-3D / Sentinel-5P / CPCB files are not supplied, the live dashboard clearly labels gridded air quality and HCHO as **Copernicus CAMS atmospheric model outputs**—never claiming CAMS AOD is INSAT-3D AOD.
+2. **CPCB AQI Completeness Rule:** Single-pollutant PM₂.₅ sub-indices are explicitly distinguished from complete CPCB NAQI (which requires >= 3 pollutants including PM₂.₅ or PM₁₀).
+3. **Correlation vs. Causation:** Fire-to-HCHO lag correlations (`0d–3d`) indicate statistical association; proving causal smoke transport requires back-trajectory modeling (e.g., HYSPLIT) and photochemical lifetime accounting.
+
+---
+
+## 7. Five-Minute Hackathon Demonstration Sequence
+
+1. **Minute 1 (`Surface AQI Map`):** Show live CPCB AQI across `Punjab`, `Tamil Nadu`, and `All India`, switch layers (`CPCB AQI` → `AOD` → `PBLH`), and toggle the real `NASA GIBS MODIS AOD` satellite raster.
+2. **Minute 2 (`Wind & City Benchmark`):** Inspect the live 10m wind streamlines and switch to `Indian Cities` to compare `Chennai` vs. `Delhi` live AQI, PBLH, and 150 km fire proximity.
+3. **Minute 3 (`Fire → HCHO Live`):** Play the 7-day NASA FIRMS fire animation (FRP-scaled) alongside CAMS HCHO z-score hotspots and `Lag 0d..+3d` correlations.
+4. **Minute 4 (`Methodology & CPCB Ground Truth`):** Show live Sentinel-5P TROPOMI overpasses from Copernicus Data Space, upload a CPCB CSV via `⬆ Upload CPCB CSV` to show live ground-truth RMSE/MAE/Bias, and inspect the 7 Python ML evaluation plots.
+5. **Minute 5 (`Reproducibility`):** Show `training.py --mode offline` and `tests/test_pipeline.py` passing for real HDF5/NetCDF4 ingestion.
