@@ -1,0 +1,346 @@
+{
+  "generated_at_utc": "2026-12-29T13:32:53.241421+00:00",
+  "data_provenance": "Real CPCB_CCR_Excel + OpenAQ_v3 + Sentinel-5P_GEE + ERA5_CDS + NASA_FIRMS (INSAT AOD pending approval)",
+  "total_rows": 364,
+  "sources": {
+    "CPCB_CCR_Excel": 246,
+    "OpenAQ_v3": 118
+  },
+  "features": [
+    "temp_c",
+    "rh_pct",
+    "wind_speed_ms",
+    "wind_dir_deg",
+    "pressure_hpa",
+    "pblh_m",
+    "cloud_cover_pct",
+    "precip_mm",
+    "fires_100km_0_2d",
+    "fire_frp_mw_100km",
+    "doy_sin",
+    "doy_cos",
+    "s5p_no2",
+    "s5p_so2",
+    "s5p_co",
+    "s5p_o3",
+    "s5p_hcho"
+  ],
+  "targets": {
+    "pm25": {
+      "available": true,
+      "n": 235,
+      "stations": 2,
+      "models": {
+        "random_forest": {
+          "time_split": {
+            "r2": -0.451,
+            "rmse": 22.456,
+            "mae": 19.074,
+            "bias": 18.101,
+            "n": 47
+          },
+          "station_group_cv": null
+        },
+        "ridge": {
+          "time_split": {
+            "r2": -4.635,
+            "rmse": 44.248,
+            "mae": 37.772,
+            "bias": -32.521,
+            "n": 47
+          },
+          "station_group_cv": null
+        },
+        "xgboost": {
+          "time_split": {
+            "r2": -0.631,
+            "rmse": 23.803,
+            "mae": 20.321,
+            "bias": 19.465,
+            "n": 47
+          },
+          "station_group_cv": null
+        }
+      },
+      "best_model": "random_forest"
+    },
+    "pm10": {
+      "available": true,
+      "n": 350,
+      "stations": 3,
+      "models": {
+        "random_forest": {
+          "time_split": {
+            "r2": -0.074,
+            "rmse": 88.326,
+            "mae": 75.538,
+            "bias": 7.621,
+            "n": 70
+          },
+          "station_group_cv": {
+            "r2": -0.321,
+            "rmse": 134.757,
+            "mae": 101.54,
+            "bias": 0.648,
+            "n": 350
+          }
+        },
+        "ridge": {
+          "time_split": {
+            "r2": -0.833,
+            "rmse": 115.418,
+            "mae": 91.264,
+            "bias": -84.776,
+            "n": 70
+          },
+          "station_group_cv": {
+            "r2": -0.4,
+            "rmse": 138.709,
+            "mae": 103.066,
+            "bias": 4.102,
+            "n": 350
+          }
+        },
+        "xgboost": {
+          "time_split": {
+            "r2": -0.088,
+            "rmse": 88.895,
+            "mae": 73.199,
+            "bias": -13.1,
+            "n": 70
+          },
+          "station_group_cv": {
+            "r2": -0.361,
+            "rmse": 136.799,
+            "mae": 100.495,
+            "bias": 1.22,
+            "n": 350
+          }
+        }
+      },
+      "best_model": "random_forest"
+    },
+    "no2": {
+      "available": true,
+      "n": 233,
+      "stations": 2,
+      "models": {
+        "random_forest": {
+          "time_split": {
+            "r2": -0.124,
+            "rmse": 17.473,
+            "mae": 15.0,
+            "bias": 10.569,
+            "n": 47
+          },
+          "station_group_cv": null
+        },
+        "ridge": {
+          "time_split": {
+            "r2": -0.077,
+            "rmse": 17.102,
+            "mae": 12.773,
+            "bias": -6.139,
+            "n": 47
+          },
+          "station_group_cv": null
+        },
+        "xgboost": {
+          "time_split": {
+            "r2": -0.028,
+            "rmse": 16.714,
+            "mae": 13.663,
+            "bias": 8.132,
+            "n": 47
+          },
+          "station_group_cv": null
+        }
+      },
+      "best_model": "xgboost"
+    },
+    "so2": {
+      "available": true,
+      "n": 236,
+      "stations": 2,
+      "models": {
+        "random_forest": {
+          "time_split": {
+            "r2": 0.127,
+            "rmse": 8.542,
+            "mae": 7.001,
+            "bias": -0.024,
+            "n": 48
+          },
+          "station_group_cv": null
+        },
+        "ridge": {
+          "time_split": {
+            "r2": 0.036,
+            "rmse": 8.98,
+            "mae": 7.009,
+            "bias": -3.986,
+            "n": 48
+          },
+          "station_group_cv": null
+        },
+        "xgboost": {
+          "time_split": {
+            "r2": 0.12,
+            "rmse": 8.578,
+            "mae": 6.148,
+            "bias": -1.796,
+            "n": 48
+          },
+          "station_group_cv": null
+        }
+      },
+      "best_model": "random_forest"
+    },
+    "co": {
+      "available": true,
+      "n": 232,
+      "stations": 2,
+      "models": {
+        "random_forest": {
+          "time_split": {
+            "r2": -0.023,
+            "rmse": 0.463,
+            "mae": 0.403,
+            "bias": 0.166,
+            "n": 47
+          },
+          "station_group_cv": null
+        },
+        "ridge": {
+          "time_split": {
+            "r2": -2.582,
+            "rmse": 0.866,
+            "mae": 0.735,
+            "bias": -0.701,
+            "n": 47
+          },
+          "station_group_cv": null
+        },
+        "xgboost": {
+          "time_split": {
+            "r2": -0.514,
+            "rmse": 0.563,
+            "mae": 0.482,
+            "bias": 0.25,
+            "n": 47
+          },
+          "station_group_cv": null
+        }
+      },
+      "best_model": "random_forest"
+    },
+    "o3": {
+      "available": true,
+      "n": 232,
+      "stations": 2,
+      "models": {
+        "random_forest": {
+          "time_split": {
+            "r2": -0.034,
+            "rmse": 16.038,
+            "mae": 12.521,
+            "bias": -4.301,
+            "n": 47
+          },
+          "station_group_cv": null
+        },
+        "ridge": {
+          "time_split": {
+            "r2": 0.129,
+            "rmse": 14.72,
+            "mae": 11.842,
+            "bias": 0.501,
+            "n": 47
+          },
+          "station_group_cv": null
+        },
+        "xgboost": {
+          "time_split": {
+            "r2": -0.024,
+            "rmse": 15.957,
+            "mae": 12.622,
+            "bias": -2.856,
+            "n": 47
+          },
+          "station_group_cv": null
+        }
+      },
+      "best_model": "ridge"
+    }
+  },
+  "pm25_feature_importance": [
+    {
+      "feature": "doy_cos",
+      "importance": 39.56
+    },
+    {
+      "feature": "doy_sin",
+      "importance": 18.66
+    },
+    {
+      "feature": "rh_pct",
+      "importance": 5.02
+    },
+    {
+      "feature": "s5p_no2",
+      "importance": 4.82
+    },
+    {
+      "feature": "pressure_hpa",
+      "importance": 4.54
+    },
+    {
+      "feature": "fire_frp_mw_100km",
+      "importance": 4.5
+    },
+    {
+      "feature": "wind_speed_ms",
+      "importance": 3.9
+    },
+    {
+      "feature": "temp_c",
+      "importance": 3.01
+    },
+    {
+      "feature": "precip_mm",
+      "importance": 3.0
+    },
+    {
+      "feature": "wind_dir_deg",
+      "importance": 2.46
+    },
+    {
+      "feature": "cloud_cover_pct",
+      "importance": 2.11
+    },
+    {
+      "feature": "pblh_m",
+      "importance": 1.84
+    },
+    {
+      "feature": "s5p_o3",
+      "importance": 1.72
+    },
+    {
+      "feature": "fires_100km_0_2d",
+      "importance": 1.58
+    },
+    {
+      "feature": "s5p_hcho",
+      "importance": 1.49
+    },
+    {
+      "feature": "s5p_co",
+      "importance": 1.05
+    },
+    {
+      "feature": "s5p_so2",
+      "importance": 0.75
+    }
+  ]
+}

@@ -27,8 +27,13 @@ export default function Methodology({ aqiData, fireData, satData, groundApi, onR
   const fileInputRef = useRef(null);
   const [uploadMsg, setUploadMsg] = useState('');
   const [pyMetrics, setPyMetrics] = useState(null);
+  const [multiTarget, setMultiTarget] = useState(null);
 
   useEffect(() => {
+    fetch('/data/multi_target_evaluation.json')
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => { if (d) setMultiTarget(d); })
+      .catch(() => {});
     fetch('/data/offline_pipeline_summary.json')
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(d => setPyMetrics(d.evaluation ? { ...d.evaluation, mode: d.mode } : null))
@@ -409,6 +414,47 @@ export default function Methodology({ aqiData, fireData, satData, groundApi, onR
               </div>
             ))}
           </div>
+
+          {multiTarget?.targets && (
+            <div style={{ marginTop: 20, overflowX: 'auto' }}>
+              <div className="spec-item-label" style={{ marginBottom: 8 }}>
+                Multi-Target Study-Period Validation (All 6 CPCB Pollutants · Real Data)
+              </div>
+              <table className="cities-table">
+                <thead>
+                  <tr>
+                    <th>Target</th>
+                    <th>n (Stations)</th>
+                    <th>Best Model</th>
+                    <th>Time-Split R²</th>
+                    <th>RMSE</th>
+                    <th>MAE</th>
+                    <th>Bias</th>
+                    <th>Station GroupKFold</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(multiTarget.targets).map(([tgt, info]) => {
+                    const bm = info.best_model;
+                    const ts = bm ? info.models?.[bm]?.time_split : null;
+                    const scv = bm ? info.models?.[bm]?.station_group_cv : null;
+                    return (
+                      <tr key={tgt}>
+                        <td><strong>{tgt.toUpperCase()}</strong></td>
+                        <td className="mono-muted">{info.n} ({info.stations})</td>
+                        <td className="mono-muted">{bm || '—'}</td>
+                        <td className="mono-muted">{ts?.r2 ?? '—'}</td>
+                        <td className="mono-muted">{ts?.rmse ?? '—'}</td>
+                        <td className="mono-muted">{ts?.mae ?? '—'}</td>
+                        <td className="mono-muted">{ts?.bias ?? '—'}</td>
+                        <td className="mono-muted">{scv ? `R²=${scv.r2}, RMSE=${scv.rmse}` : 'Need >=3 stations'}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       )}
 

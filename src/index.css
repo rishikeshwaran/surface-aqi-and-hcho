@@ -284,11 +284,12 @@ body::before {
   display: flex;
   gap: 16px;
   padding: 0 28px;
-  align-items: flex-start;
+  align-items: stretch;
 }
-.map-section-inner { flex: 1; min-width: 0; }
-.map-inner { height: 480px; width: 100%; }
-.aqi-panel-slot { width: 300px; flex-shrink: 0; }
+.map-section-inner { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.aqi-main-layout .map-container { flex: 1; display: flex; flex-direction: column; }
+.aqi-main-layout .map-inner { flex: 1; min-height: 540px; height: 100%; width: 100%; }
+.aqi-panel-slot { width: 320px; flex-shrink: 0; }
 
 .map-toggle-bar {
   position: absolute; top: 12px; left: 50%; transform: translateX(-50%);

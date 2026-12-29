@@ -48,6 +48,38 @@ export default function AQIMap({ api, scope, fireStats, groundData }) {
   const [activeLayer, setActiveLayer] = useState('cpcb_aqi');
   const [activeGibs, setActiveGibs] = useState('none');
   const [selectedCell, setSelectedCell] = useState(null);
+  const [dataMode, setDataMode] = useState('live_cams');
+  const [studyJson, setStudyJson] = useState(null);
+
+  useEffect(() => {
+    fetch('/data/india_study_predictions.json')
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => { if (d) setStudyJson(d); })
+      .catch(() => {});
+  }, []);
+
+  const activeStudy = dataMode !== 'live_cams' ? studyJson?.periods?.[dataMode] : null;
+  const displayGrid = activeStudy
+    ? activeStudy.cells.map(c => ({
+        lat: c.lat,
+        lon: c.lon,
+        cpcb_aqi: c.cpcb_aqi ?? 0,
+        category: c.category,
+        dominant_pollutant: c.dominant,
+        pm2_5: c.pm25,
+        pm10: c.pm10,
+        no2: c.no2,
+        so2: c.so2,
+        co_mg_m3: c.co,
+        o3: c.o3,
+        aod: 'n/a',
+        pblh_m: c.pblh_m ?? '—',
+        hcho: c.s5p_hcho ?? '—',
+        wind_speed_ms: '—',
+        wind_dir_label: '',
+        confidence: 'high',
+      }))
+    : grid;
 
   const layerCfg = LAYERS.find(l => l.id === activeLayer) || LAYERS[0];
 
@@ -76,8 +108,11 @@ export default function AQIMap({ api, scope, fireStats, groundData }) {
     const fix = () => map.invalidateSize();
     setTimeout(fix, 60);
     setTimeout(fix, 250);
+    const ro = new ResizeObserver(() => map.invalidateSize());
+    ro.observe(mapRef.current);
 
     return () => {
+      ro.disconnect();
       map.remove();
       mapInstanceRef.current = null;
       heatLayerRef.current = null;
@@ -101,16 +136,16 @@ export default function AQIMap({ api, scope, fireStats, groundData }) {
   // Render live heatmap + interactive grid cell markers
   useEffect(() => {
     const map = mapInstanceRef.current;
-    if (!map || !grid.length) return;
+    if (!map || !displayGrid.length) return;
 
     if (heatLayerRef.current) map.removeLayer(heatLayerRef.current);
     markersRef.current.forEach(m => m.remove());
     markersRef.current = [];
 
-    const vals = grid.map(r => Number(r[activeLayer]) || 0);
+    const vals = displayGrid.map(r => Number(r[activeLayer]) || 0);
     const dynamicMax = Math.max(layerCfg.max * 0.4, ...vals);
 
-    const heatPoints = grid.map(row => {
+    const heatPoints = displayGrid.map(row => {
       const val = Number(row[activeLayer]) || 0;
       const intensity = activeLayer === 'cpcb_aqi'
         ? Math.min(val / 500, 1)
@@ -119,8 +154,8 @@ export default function AQIMap({ api, scope, fireStats, groundData }) {
     });
 
     const heat = L.heatLayer(heatPoints, {
-      radius: scope === 'nw-india' ? 42 : 46,
-      blur: 32,
+      radius: activeStudy || scope === 'nw-india' || scope === 'all-india' ? 38 : 46,
+      blur: 28,
       maxZoom: 10,
       max: 1,
       gradient: GRADIENTS[activeLayer],
@@ -128,7 +163,7 @@ export default function AQIMap({ api, scope, fireStats, groundData }) {
     heat.addTo(map);
     heatLayerRef.current = heat;
 
-    grid.forEach(row => {
+    displayGrid.forEach(row => {
       const cat = getAqiCategory(row.cpcb_aqi);
       const isMed = row.confidence === 'medium';
       const isSelected = selectedCell && selectedCell.lat === row.lat && selectedCell.lon === row.lon;
@@ -172,7 +207,7 @@ export default function AQIMap({ api, scope, fireStats, groundData }) {
       marker.addTo(map);
       markersRef.current.push(marker);
     });
-  }, [grid, activeLayer, scope, selectedCell]);
+  }, [displayGrid, activeLayer, scope, selectedCell, activeStudy]);
 
   useEffect(() => {
     markersRef.current.forEach(m => m.setOpacity(showMarkers ? 1 : 0));
@@ -242,10 +277,34 @@ export default function AQIMap({ api, scope, fireStats, groundData }) {
           {(SCOPE_VIEW[scope] || SCOPE_VIEW.punjab).name} Live Air Quality <span>Intelligence Map</span>
         </h1>
         <p className="hero-statement">
-          Real-time gridded surface concentrations from <strong>Copernicus CAMS</strong> (via Open-Meteo) paired with
-          live <strong>boundary layer height (PBLH)</strong> and 10m wind vectors. Official Indian <strong>CPCB NAQI</strong> is
-          computed live across PM₂.₅, PM₁₀, NO₂, SO₂, CO, and O₃. Click any cell to inspect local physics.
+          {activeStudy ? (
+            <>
+              Showing <strong>trained SkyAQI ML predictions</strong> ({activeStudy.label}, {activeStudy.cell_count} India land cells)
+              using <strong>Sentinel-5P TROPOMI (GEE)</strong>, <strong>ERA5 (CDS)</strong>, and <strong>NASA FIRMS</strong>. Mean CPCB AQI: <strong>{activeStudy.mean_aqi}</strong>.
+            </>
+          ) : (
+            <>
+              Live view displays <strong>Open-Meteo CAMS model data</strong> (labeled as model data, not physical CPCB sensors) paired with
+              live <strong>boundary layer height (PBLH)</strong> and 10m wind vectors. Switch to <strong>Study ML</strong> below to view saved India land-grid predictions.
+            </>
+          )}
         </p>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 12 }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' }}>SOURCE MODE:</span>
+          {[
+            { id: 'live_cams', label: 'Live CAMS (Model Data)' },
+            { id: 'crop_burning_2025', label: 'Study ML: Crop Burning (Oct–Nov 2025)' },
+            { id: 'forest_fires_2026', label: 'Study ML: Forest Fires (Mar–May 2026)' },
+          ].map(m => (
+            <button
+              key={m.id}
+              className={`layer-pill${dataMode === m.id ? ' active' : ''}`}
+              onClick={() => { setSelectedCell(null); setDataMode(m.id); }}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
         {data?.dataTimeAq && (
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
             <div className="live-meta-line">
