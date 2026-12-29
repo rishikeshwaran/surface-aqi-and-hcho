@@ -16,6 +16,15 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
+
+// Load .env for local Node execution (never overrides platform env vars like Vercel)
+const envPath = path.join(ROOT, '.env');
+if (fs.existsSync(envPath)) {
+  for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^['"]|['"]$/g, '');
+  }
+}
 const DIST_DIR = path.join(ROOT, 'dist');
 const PORT = Number(process.env.PORT || 3001);
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
@@ -998,7 +1007,7 @@ export async function handleApiRequest(req, res) {
         return;
       }
       const om = await fetchOpenMeteoBundle(scope, force);
-      const { hchoDailyRecords, dailyPrecip, ...rest } = om;
+      const { hchoDailyRecords: _hchoDailyRecords, dailyPrecip: _dailyPrecip, ...rest } = om;
       sendJson(res, 200, rest);
       return;
     }

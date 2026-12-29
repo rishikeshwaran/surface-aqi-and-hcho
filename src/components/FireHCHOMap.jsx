@@ -98,6 +98,14 @@ export default function FireHCHOMap({ api, scope }) {
   const [sourceFilter, setSourceFilter] = useState('ALL');
   const [showWind, setShowWind] = useState(true);
   const [showAllHcho, setShowAllHcho] = useState(false);
+  const [s5pDbscan, setS5pDbscan] = useState(null);
+
+  useEffect(() => {
+    fetch('/data/s5p_hcho_dbscan_hotspots.json')
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => { if (d) setS5pDbscan(d); })
+      .catch(() => {});
+  }, []);
 
   // Jump to peak fire date when live data loads
   useEffect(() => {
@@ -202,7 +210,7 @@ export default function FireHCHOMap({ api, scope }) {
           <div class="tooltip-row"><span class="tooltip-key">DATE</span><span class="tooltip-val">${r.date}</span></div>
           <div class="tooltip-row"><span class="tooltip-key">MEAN</span><span class="tooltip-val">${r.hcho} µg/m³</span></div>
           <div class="tooltip-row"><span class="tooltip-key">BASE</span><span class="tooltip-val">${r.baseline} µg/m³</span></div>
-          <div className="tooltip-row"><span className="tooltip-key">DELTA</span><span class="tooltip-val">${dSign}${r.hcho_delta} µg/m³</span></div>
+          <div class="tooltip-row"><span class="tooltip-key">DELTA</span><span class="tooltip-val">${dSign}${r.hcho_delta} µg/m³</span></div>
           <div class="tooltip-row"><span class="tooltip-key">Z-SCORE</span><span class="tooltip-val">${sign}${r.hcho_zscore}σ</span></div>
           ${r.likely_source ? `<div class="tooltip-row"><span class="tooltip-key">SOURCE</span><span class="tooltip-val">${r.likely_source}</span></div>` : ''}
           ${r.nearest_fire_km != null ? `<div class="tooltip-row"><span class="tooltip-key">FIRE</span><span class="tooltip-val">${r.nearest_fire_km} km (${r.nearest_fire_lag_days}d prior)</span></div>` : ''}
@@ -255,8 +263,8 @@ export default function FireHCHOMap({ api, scope }) {
         <h1 className="hero-title">Active Fires &amp; <span>Formaldehyde Hotspots</span></h1>
         <p className="hero-statement">
           Real 7-day satellite active fire detections from <strong>NASA FIRMS</strong> (NOAA-20 VIIRS, NOAA-21 VIIRS, MODIS C6.1)
-          overlaid with daily <strong>Copernicus CAMS formaldehyde (HCHO)</strong> z-score anomalies and live <strong>10m wind arrows</strong>.
-          Marker size scales with Fire Radiative Power (MW).
+          overlaid with <strong>CAMS model data</strong> formaldehyde (HCHO) z-score anomalies and live <strong>10m wind arrows</strong>.
+          Actual <strong>Sentinel-5P TROPOMI DBSCAN</strong> clusters for both 2025–2026 study periods are shown below.
         </p>
       </div>
 
@@ -488,6 +496,39 @@ export default function FireHCHOMap({ api, scope }) {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Real Sentinel-5P TROPOMI Z-score + DBSCAN Hotspot Clusters (Both Study Periods) */}
+      {s5pDbscan?.periods && (
+        <div className="spec-panel" style={{ margin: '0 28px 32px' }}>
+          <div className="spec-title">
+            Actual Sentinel-5P TROPOMI HCHO Hotspots (Z-Score + DBSCAN Clustering · Units: mol/m²)
+          </div>
+          <div className="model-compare-grid">
+            {Object.entries(s5pDbscan.periods).map(([pk, pdata]) => (
+              <div className="model-card" key={pk} style={{ borderColor: 'rgba(180,111,255,0.45)' }}>
+                <div className="model-card-title" style={{ color: 'var(--accent-violet)' }}>{pdata.label}</div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-secondary)', marginBottom: 8 }}>
+                  Baseline: {pdata.baseline_mean_mol_m2} ± {pdata.baseline_std_mol_m2} mol/m² · Flagged cells (z ≥ {pdata.z_threshold}): <strong>{pdata.hotspot_cells}</strong>
+                </div>
+                {pdata.dbscan_clusters.map(cl => (
+                  <div className="attr-row" key={cl.cluster_id} style={{ marginTop: 6 }}>
+                    <div>
+                      <strong>{cl.region_name}</strong>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>
+                        Center {cl.center_lat}°N, {cl.center_lon}°E · {cl.cell_count} cells · Max {cl.max_zscore}σ
+                      </div>
+                    </div>
+                    <div style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: 11 }}>
+                      <div style={{ color: '#ff9100' }}>{cl.total_fires_100km.toLocaleString()} fires</div>
+                      <div style={{ color: 'var(--accent-cyan)' }}>{cl.mean_wind_ms} m/s wind</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       )}

@@ -167,7 +167,6 @@ export async function fetchWaqiStations(bounds, token) {
     .filter(d => d.aqi && d.aqi !== '-' && Number.isFinite(Number(d.aqi)))
     .map(d => {
       const aqi = Number(d.aqi);
-      const cpcb = computeCpcbAqi({ pm2_5: null });
       return {
         station: d.station?.name || `WAQI-${d.uid}`,
         lat: round(d.lat, 4),

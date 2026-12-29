@@ -262,7 +262,7 @@ export default function AQIInfoPanel({
       </div>
 
       <div className="aip-source-foot">
-        Source: Open-Meteo / Copernicus CAMS · CPCB NAQI formula
+        Source: Open-Meteo / Copernicus CAMS (Model Data) · CPCB NAQI
       </div>
     </div>
   );
