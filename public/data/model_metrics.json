@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-29T13:32:53.241421+00:00",
-  "data_provenance": "Real CPCB_CCR_Excel + OpenAQ_v3 + Sentinel-5P_GEE + ERA5_CDS + NASA_FIRMS (INSAT AOD pending approval)",
+  "generated_at_utc": "2026-12-29T17:49:34.370688+00:00",
+  "data_provenance": "Real CPCB_CCR_Excel + OpenAQ_v3 + Sentinel-5P_GEE + MODIS MAIAC AOD (GEE Substitute for INSAT-3D) + ERA5_CDS + NASA_FIRMS",
   "sample_count": 235,
   "station_count": 2,
-  "best_model": "random_forest",
+  "best_model": "xgboost",
   "features": [
     "temp_c",
     "rh_pct",
@@ -17,6 +17,8 @@
     "fire_frp_mw_100km",
     "doy_sin",
     "doy_cos",
+    "modis_aod",
+    "aod_pblh_ratio",
     "s5p_no2",
     "s5p_so2",
     "s5p_co",
@@ -26,30 +28,30 @@
   "models": {
     "random_forest": {
       "time_split": {
-        "r2": -0.451,
-        "rmse": 22.456,
-        "mae": 19.074,
-        "bias": 18.101,
+        "r2": -0.742,
+        "rmse": 24.605,
+        "mae": 21.51,
+        "bias": 20.859,
         "n": 47
       },
       "station_group_cv": null
     },
     "ridge": {
       "time_split": {
-        "r2": -4.635,
-        "rmse": 44.248,
-        "mae": 37.772,
-        "bias": -32.521,
+        "r2": -3.841,
+        "rmse": 41.015,
+        "mae": 35.909,
+        "bias": -26.82,
         "n": 47
       },
       "station_group_cv": null
     },
     "xgboost": {
       "time_split": {
-        "r2": -0.631,
-        "rmse": 23.803,
-        "mae": 20.321,
-        "bias": 19.465,
+        "r2": -0.736,
+        "rmse": 24.562,
+        "mae": 21.366,
+        "bias": 20.464,
         "n": 47
       },
       "station_group_cv": null
@@ -58,71 +60,79 @@
   "feature_importance": [
     {
       "feature": "doy_cos",
-      "importance": 39.56
+      "importance": 35.33
     },
     {
       "feature": "doy_sin",
-      "importance": 18.66
-    },
-    {
-      "feature": "rh_pct",
-      "importance": 5.02
-    },
-    {
-      "feature": "s5p_no2",
-      "importance": 4.82
-    },
-    {
-      "feature": "pressure_hpa",
-      "importance": 4.54
-    },
-    {
-      "feature": "fire_frp_mw_100km",
-      "importance": 4.5
-    },
-    {
-      "feature": "wind_speed_ms",
-      "importance": 3.9
-    },
-    {
-      "feature": "temp_c",
-      "importance": 3.01
+      "importance": 15.85
     },
     {
       "feature": "precip_mm",
-      "importance": 3.0
+      "importance": 5.64
     },
     {
-      "feature": "wind_dir_deg",
-      "importance": 2.46
+      "feature": "pressure_hpa",
+      "importance": 4.63
     },
     {
-      "feature": "cloud_cover_pct",
-      "importance": 2.11
+      "feature": "s5p_no2",
+      "importance": 4.57
     },
     {
-      "feature": "pblh_m",
-      "importance": 1.84
-    },
-    {
-      "feature": "s5p_o3",
-      "importance": 1.72
+      "feature": "aod_pblh_ratio",
+      "importance": 4.26
     },
     {
       "feature": "fires_100km_0_2d",
-      "importance": 1.58
+      "importance": 3.48
+    },
+    {
+      "feature": "fire_frp_mw_100km",
+      "importance": 3.37
+    },
+    {
+      "feature": "rh_pct",
+      "importance": 3.27
+    },
+    {
+      "feature": "wind_speed_ms",
+      "importance": 3.19
+    },
+    {
+      "feature": "modis_aod",
+      "importance": 2.96
+    },
+    {
+      "feature": "temp_c",
+      "importance": 2.88
+    },
+    {
+      "feature": "wind_dir_deg",
+      "importance": 2.42
+    },
+    {
+      "feature": "cloud_cover_pct",
+      "importance": 2.02
+    },
+    {
+      "feature": "s5p_o3",
+      "importance": 1.7
     },
     {
       "feature": "s5p_hcho",
-      "importance": 1.49
+      "importance": 1.48
     },
     {
       "feature": "s5p_co",
-      "importance": 1.05
+      "importance": 1.15
+    },
+    {
+      "feature": "pblh_m",
+      "importance": 1.08
     },
     {
       "feature": "s5p_so2",
-      "importance": 0.75
+      "importance": 0.73
     }
   ]
 }

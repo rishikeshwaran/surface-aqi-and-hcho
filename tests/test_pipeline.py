@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 from pipeline.cpcb import evaluate_cpcb_aqi, read_cpcb_csv
+from pipeline.cpcb_ingest import assign_india_region, ingest_all_cpcb
 from pipeline.hcho_fire import analyze_hcho_and_fires
 from pipeline.insat3d import read_insat3d_file
 from pipeline.modeling import train_and_evaluate
@@ -156,6 +157,33 @@ class TestSkyAQIPipeline(unittest.TestCase):
             self.assertEqual(len(plots), 7)
             for p in plots:
                 self.assertTrue(Path(p).exists())
+
+    def test_task1_cpcb_region_and_dedup(self):
+        self.assertEqual(assign_india_region(28.65, 77.31), "North / IGP")
+        self.assertEqual(assign_india_region(13.08, 80.27), "South")
+        self.assertEqual(assign_india_region(19.08, 72.88), "West")
+        self.assertEqual(assign_india_region(22.57, 88.36), "East")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cpcb_dir = root / "cpcb"
+            cpcb_dir.mkdir()
+            pd.DataFrame([
+                {"station": "StA", "date": "2025-10-15", "lat": 28.6, "lon": 77.2, "pm25": 90.0, "pm10": 150.0, "no2": 40.0, "source": "OpenAQ_v3"},
+                {"station": "StA", "date": "2025-10-15", "lat": 28.6, "lon": 77.2, "pm25": 95.0, "pm10": 155.0, "no2": 42.0, "source": "CPCB_CCR_Excel"},
+                {"station": "StB", "date": "2026-04-10", "lat": 13.08, "lon": 80.27, "pm25": 45.0, "pm10": 70.0, "no2": 22.0, "source": "CPCB_CSV"},
+                {"station": "StOut", "date": "2024-01-01", "lat": 19.0, "lon": 72.8, "pm25": 50.0, "source": "CPCB_CSV"},
+            ]).to_csv(cpcb_dir / "sample.csv", index=False)
+            df, rep = ingest_all_cpcb(
+                cpcb_dir=cpcb_dir,
+                extra_dir=None,
+                out_csv=root / "out.csv",
+                report_json=root / "rep.json",
+            )
+            self.assertEqual(rep["total_rows"], 2)  # StOut filtered + StA deduplicated
+            self.assertEqual(rep["total_stations"], 2)
+            self.assertEqual(float(df[df["station"] == "StA"]["pm25"].iloc[0]), 95.0)
+            self.assertIn("North / IGP", rep["by_region"])
+            self.assertIn("South", rep["by_region"])
 
 
 if __name__ == "__main__":

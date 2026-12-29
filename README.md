@@ -37,11 +37,21 @@ SkyAQI combines a real-time **React 19 + Vite + Leaflet** web dashboard, a **Nod
 
 | Dataset | Live Web App | Offline Python Pipeline | Access / Credentials |
 | --- | --- | --- | --- |
-| **INSAT-3D AOD** | Not fabricated as live; offline outputs supported | `data/raw/insat3d/*.h5,.nc,.csv` | Free MOSDAC account (`mosdac.gov.in`) |
-| **Sentinel-5P TROPOMI L2** | Live overpass catalog (Copernicus OData, zero key) + NASA GIBS OMI/MODIS tiles | `data/raw/sentinel5p/*.nc,.csv` | Free Copernicus Data Space (`dataspace.copernicus.eu`) or GEE |
-| **Open-Meteo CAMS + Weather** | Live gridded PM₂.₅, PM₁₀, gases, AOD, HCHO, PBLH, wind, precip, cloud | `--fetch-live` mode | Zero API key required |
-| **NASA FIRMS Active Fires** | Live 7-day South Asia CSVs (NOAA-20, NOAA-21, MODIS, SNPP) | `data/raw/fire/*.csv` or `--fetch-live` | Zero API key required |
-| **CPCB Ground Truth** | 1-click CSV upload + `OPENAQ_API_KEY` / `WAQI_TOKEN` | `data/raw/cpcb/*.csv` | CPCB (`airquality.cpcb.gov.in`), OpenAQ v3, or WAQI token |
+| **Satellite AOD (MODIS MAIAC / INSAT-3D Hook)** | Study ML mode displays **MODIS MAIAC 550nm AOD** (`MCD19A2`, GEE) | `pipeline/gee_aod.py` (`MODIS/061/MCD19A2_GRANULES`); `datasets new/insat3d/` priority hook | GEE (`air-quality-project-519205`); INSAT-3D hook ready for MOSDAC |
+| **Sentinel-5P TROPOMI L2** | Live overpass catalog + Study ML India land grid | `pipeline/gee_s5p.py` (`NO2`, `SO2`, `CO`, `O3`, `HCHO`) | GEE (`earthengine authenticate`) |
+| **Open-Meteo CAMS + Weather** | Live gridded pollutants & weather (labeled **`Model Data`**) | Optional `--fetch-live` mode only | Zero API key required |
+| **NASA FIRMS Active Fires** | Live 7-day South Asia CSVs | `datasets new/nasa firms/*.zip` (1,444,192 detections) | Zero API key required |
+| **CPCB Ground Truth** | OpenAQ v3 (`OPENAQ_API_KEY`) + 1-click CSV upload | `datasets new/cpcb/*.xlsx,.csv` + `OpenAQ_v3` | CPCB CCR Excel + `OPENAQ_API_KEY` |
+
+---
+
+### One-Command Re-Run When You Add New CPCB State Files
+Drop any new CPCB `.xlsx` or `.csv` files into `datasets new/cpcb/` and run:
+```bash
+.\.venv\Scripts\python.exe -m pipeline.run_study
+.\.venv\Scripts\python.exe -m pipeline.india_grid_and_hotspots
+```
+It automatically ingests the new stations, fetches GEE Sentinel-5P + MODIS MAIAC AOD for them, merges ERA5 + NASA FIRMS, retrains all 6 pollutant models, and updates all 7 charts + India land-grid predictions.
 
 ---
 
