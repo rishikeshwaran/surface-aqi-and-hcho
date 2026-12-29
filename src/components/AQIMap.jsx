@@ -72,7 +72,7 @@ export default function AQIMap({ api, scope, fireStats, groundData }) {
         so2: c.so2,
         co_mg_m3: c.co,
         o3: c.o3,
-        aod: 'n/a',
+        aod: c.modis_aod ?? 'n/a',
         pblh_m: c.pblh_m ?? '—',
         hcho: c.s5p_hcho ?? '—',
         wind_speed_ms: '—',

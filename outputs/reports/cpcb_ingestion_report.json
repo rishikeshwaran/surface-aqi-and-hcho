@@ -1,0 +1,95 @@
+{
+  "generated_at_utc": "2026-12-29T18:13:34.028369+00:00",
+  "study_periods": [
+    "2025-10-01..2025-11-30",
+    "2026-03-01..2026-05-31"
+  ],
+  "total_rows": 364,
+  "total_stations": 3,
+  "sources": {
+    "CPCB_CCR_Excel": 246,
+    "OpenAQ_v3": 118
+  },
+  "by_region": {
+    "North / IGP": {
+      "rows": 364,
+      "stations": 3,
+      "sources": {
+        "CPCB_CCR_Excel": 246,
+        "OpenAQ_v3": 118
+      }
+    }
+  },
+  "by_pollutant": {
+    "pm25": {
+      "rows": 235,
+      "stations": 2
+    },
+    "pm10": {
+      "rows": 350,
+      "stations": 3
+    },
+    "no2": {
+      "rows": 233,
+      "stations": 2
+    },
+    "so2": {
+      "rows": 236,
+      "stations": 2
+    },
+    "co": {
+      "rows": 232,
+      "stations": 2
+    },
+    "o3": {
+      "rows": 232,
+      "stations": 2
+    },
+    "nh3": {
+      "rows": 0,
+      "stations": 0
+    },
+    "pb": {
+      "rows": 0,
+      "stations": 0
+    }
+  },
+  "files": [
+    {
+      "file": "data\\raw\\cpcb\\cpcb_delhi_daily.csv",
+      "type": "csv",
+      "rows": 246,
+      "status": "ok"
+    },
+    {
+      "file": "data\\raw\\cpcb\\openaq_india_daily.csv",
+      "type": "csv",
+      "rows": 118,
+      "status": "ok"
+    },
+    {
+      "file": "datasets new\\cpcb\\ComparisonReport_1798545246421.xlsx",
+      "type": "xlsx",
+      "rows": 62,
+      "status": "ok"
+    },
+    {
+      "file": "datasets new\\cpcb\\ComparisonReport_1798545259625.xlsx",
+      "type": "xlsx",
+      "rows": 60,
+      "status": "ok"
+    },
+    {
+      "file": "datasets new\\cpcb\\ComparisonReport_1798545276928.xlsx",
+      "type": "xlsx",
+      "rows": 62,
+      "status": "ok"
+    },
+    {
+      "file": "datasets new\\cpcb\\ComparisonReport_1798545300992.xlsx",
+      "type": "xlsx",
+      "rows": 62,
+      "status": "ok"
+    }
+  ]
+}

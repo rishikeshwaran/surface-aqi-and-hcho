@@ -27,6 +27,7 @@ import pandas as pd
 from sklearn.cluster import DBSCAN
 
 from pipeline.cpcb import evaluate_cpcb_aqi
+from pipeline.gee_aod import extract_india_land_modis_aod
 from pipeline.gee_s5p import S5P_BANDS, init_gee
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -110,11 +111,20 @@ def run_all():
                 loaded_models[tgt] = pickle.load(f)
 
     hotspot_out = {"generated_at_utc": datetime.now(timezone.utc).isoformat(), "source": "Sentinel-5P TROPOMI L3 (GEE)", "units": "mol/m^2", "periods": {}}
-    grid_out = {"generated_at_utc": datetime.now(timezone.utc).isoformat(), "source": "SkyAQI Trained Models (S5P GEE + ERA5 CDS + NASA FIRMS)", "periods": {}}
+    grid_out = {"generated_at_utc": datetime.now(timezone.utc).isoformat(), "source": "SkyAQI Trained Models (S5P GEE + MODIS MAIAC AOD + ERA5 CDS + NASA FIRMS)", "periods": {}}
 
     for p_key, (start_d, end_d, label) in PERIODS.items():
         print(f"Processing {label} ({start_d}..{end_d})...", flush=True)
         s5p_grid = extract_india_land_s5p(start_d, end_d, scale_m=85000)
+        aod_grid = extract_india_land_modis_aod(start_d, end_d, scale_m=85000)
+        if not aod_grid.empty:
+            s5p_grid["lat_r"] = s5p_grid["lat"].round(2)
+            s5p_grid["lon_r"] = s5p_grid["lon"].round(2)
+            aod_grid["lat_r"] = aod_grid["lat"].round(2)
+            aod_grid["lon_r"] = aod_grid["lon"].round(2)
+            s5p_grid = pd.merge(s5p_grid, aod_grid[["lat_r", "lon_r", "modis_aod"]].drop_duplicates(["lat_r", "lon_r"]), on=["lat_r", "lon_r"], how="left").drop(columns=["lat_r", "lon_r"])
+        else:
+            s5p_grid["modis_aod"] = np.nan
         print(f"  India land grid cells: {len(s5p_grid)}", flush=True)
 
         # Period-mean ERA5 snapped to 0.5 deg
@@ -152,6 +162,7 @@ def run_all():
         mid_doy = pd.Timestamp(start_d).day_of_year + 30
         merged["doy_sin"] = np.sin(2.0 * np.pi * mid_doy / 365.0)
         merged["doy_cos"] = np.cos(2.0 * np.pi * mid_doy / 365.0)
+        merged["aod_pblh_ratio"] = merged["modis_aod"] / (merged["pblh_m"] / 1000.0).clip(lower=0.15)
 
         # Predict all 6 pollutants + official CPCB AQI
         X_g = merged[features]
@@ -240,6 +251,7 @@ def run_all():
                     "co": round(float(r["pred_co"]), 2) if pd.notna(r.get("pred_co")) else None,
                     "o3": round(float(r["pred_o3"]), 1) if pd.notna(r.get("pred_o3")) else None,
                     "s5p_hcho": round(float(r["s5p_hcho"]), 6) if pd.notna(r.get("s5p_hcho")) else None,
+                    "modis_aod": round(float(r["modis_aod"]), 3) if pd.notna(r.get("modis_aod")) else None,
                     "pblh_m": round(float(r["pblh_m"]), 0) if pd.notna(r.get("pblh_m")) else None,
                 }
                 for _, r in merged.iterrows()

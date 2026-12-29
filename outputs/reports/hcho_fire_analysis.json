@@ -1,97 +1,1129 @@
 {
   "available": true,
-  "generated_at_utc": "2026-12-24T14:29:10.913480+00:00",
-  "hcho_source": "Open-Meteo CAMS (Alternative to Sentinel-5P)",
-  "units": "ug/m^3",
+  "generated_at_utc": "2026-12-29T17:49:44.927432+00:00",
+  "hcho_source": "Sentinel-5P_GEE",
+  "units": "mol/m^2",
   "baseline": {
-    "mean": 4.919766,
-    "std": 2.821299,
+    "mean": 0.000286,
+    "std": 0.000139,
     "z_threshold": 2.0
   },
-  "total_observations": 5904,
-  "total_hotspots_flagged": 210,
+  "total_observations": 377,
+  "total_hotspots_flagged": 12,
   "wind_context": {
-    "mean_wind_speed_ms": 1.4,
-    "mean_wind_dir_deg": 184.9
+    "mean_wind_speed_ms": 2.71,
+    "mean_wind_dir_deg": 240.0
   },
   "lag_correlations": [
     {
       "lag_days": 0,
-      "pearson_r_fires_vs_hcho": 0.534,
-      "n_days": 7
+      "pearson_r_fires_vs_hcho": -0.219,
+      "n_days": 136
     },
     {
       "lag_days": 1,
-      "pearson_r_fires_vs_hcho": -0.133,
-      "n_days": 6
+      "pearson_r_fires_vs_hcho": -0.187,
+      "n_days": 135
     },
     {
       "lag_days": 2,
-      "pearson_r_fires_vs_hcho": 0.318,
-      "n_days": 5
+      "pearson_r_fires_vs_hcho": -0.143,
+      "n_days": 134
     },
     {
       "lag_days": 3,
-      "pearson_r_fires_vs_hcho": 0.947,
-      "n_days": 4
+      "pearson_r_fires_vs_hcho": -0.08,
+      "n_days": 133
     }
   ],
   "daily_series": [
     {
-      "date": "2026-12-18",
-      "mean_hcho": 3.600347222222222,
+      "date": "2025-10-01",
+      "mean_hcho": 0.00033066762549427154,
       "hotspots": 0,
-      "cells": 864,
-      "fires": 11,
-      "total_frp_mw": 37.92
+      "cells": 3,
+      "fires": 277,
+      "total_frp_mw": 1251.41
     },
     {
-      "date": "2026-12-19",
-      "mean_hcho": 4.467824074074074,
-      "hotspots": 4,
-      "cells": 864,
-      "fires": 12,
-      "total_frp_mw": 42.01
+      "date": "2025-10-03",
+      "mean_hcho": 0.00022637432937123954,
+      "hotspots": 0,
+      "cells": 1,
+      "fires": 355,
+      "total_frp_mw": 1333.81
     },
     {
-      "date": "2026-12-20",
-      "mean_hcho": 4.8590277777777775,
-      "hotspots": 14,
-      "cells": 864,
-      "fires": 23,
-      "total_frp_mw": 200.28
+      "date": "2025-10-04",
+      "mean_hcho": 0.00024993127266962294,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 579,
+      "total_frp_mw": 1931.09
     },
     {
-      "date": "2026-12-21",
-      "mean_hcho": 4.619560185185185,
-      "hotspots": 3,
-      "cells": 864,
-      "fires": 22,
-      "total_frp_mw": 70.09
+      "date": "2025-10-05",
+      "mean_hcho": 0.0003504708883281439,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 565,
+      "total_frp_mw": 1821.64
     },
     {
-      "date": "2026-12-22",
-      "mean_hcho": 5.133449074074075,
-      "hotspots": 36,
-      "cells": 864,
-      "fires": 13,
-      "total_frp_mw": 23.18
+      "date": "2025-10-07",
+      "mean_hcho": 7.206977360139252e-05,
+      "hotspots": 0,
+      "cells": 1,
+      "fires": 590,
+      "total_frp_mw": 1472.67
     },
     {
-      "date": "2026-12-23",
-      "mean_hcho": 5.858912037037038,
-      "hotspots": 77,
-      "cells": 864,
-      "fires": 15,
-      "total_frp_mw": 71.45
+      "date": "2025-10-08",
+      "mean_hcho": 0.00020990812946586606,
+      "hotspots": 0,
+      "cells": 1,
+      "fires": 725,
+      "total_frp_mw": 2402.47
     },
     {
-      "date": "2026-12-24",
-      "mean_hcho": 6.095138888888889,
-      "hotspots": 76,
-      "cells": 720,
-      "fires": 27,
-      "total_frp_mw": 125.92
+      "date": "2025-10-09",
+      "mean_hcho": 0.00012951039059248265,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 821,
+      "total_frp_mw": 2356.78
+    },
+    {
+      "date": "2025-10-10",
+      "mean_hcho": 0.0002412390871690818,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 1010,
+      "total_frp_mw": 2824.1
+    },
+    {
+      "date": "2025-10-11",
+      "mean_hcho": 0.00033608145514286004,
+      "hotspots": 0,
+      "cells": 2,
+      "fires": 1509,
+      "total_frp_mw": 4500.61
+    },
+    {
+      "date": "2025-10-12",
+      "mean_hcho": 0.00017981535684644245,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 1538,
+      "total_frp_mw": 5445.04
+    },
+    {
+      "date": "2025-10-13",
+      "mean_hcho": 0.00029950645851020095,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 2105,
+      "total_frp_mw": 9219.44
+    },
+    {
+      "date": "2025-10-14",
+      "mean_hcho": 0.00038122001854217744,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 1726,
+      "total_frp_mw": 5713.76
+    },
+    {
+      "date": "2025-10-15",
+      "mean_hcho": 0.000261371109931508,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 2160,
+      "total_frp_mw": 7209.93
+    },
+    {
+      "date": "2025-10-16",
+      "mean_hcho": 0.00035621575762716874,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 2497,
+      "total_frp_mw": 9283.08
+    },
+    {
+      "date": "2025-10-17",
+      "mean_hcho": 0.0003894480701145266,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 2092,
+      "total_frp_mw": 7551.16
+    },
+    {
+      "date": "2025-10-18",
+      "mean_hcho": 0.0004297600831705834,
+      "hotspots": 1,
+      "cells": 3,
+      "fires": 1980,
+      "total_frp_mw": 7358.21
+    },
+    {
+      "date": "2025-10-19",
+      "mean_hcho": 0.0005016970547860167,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 2176,
+      "total_frp_mw": 9482.54
+    },
+    {
+      "date": "2025-10-20",
+      "mean_hcho": 0.00036089638574611776,
+      "hotspots": 0,
+      "cells": 2,
+      "fires": 2573,
+      "total_frp_mw": 10403.08
+    },
+    {
+      "date": "2025-10-23",
+      "mean_hcho": 0.0003062738040633332,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 1883,
+      "total_frp_mw": 7949.08
+    },
+    {
+      "date": "2025-10-24",
+      "mean_hcho": 0.00045819549601851446,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 2389,
+      "total_frp_mw": 11186.51
+    },
+    {
+      "date": "2025-10-25",
+      "mean_hcho": 0.0004551831128911707,
+      "hotspots": 1,
+      "cells": 3,
+      "fires": 1834,
+      "total_frp_mw": 10188.1
+    },
+    {
+      "date": "2025-10-26",
+      "mean_hcho": 0.0002303881919052281,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 1870,
+      "total_frp_mw": 8319.12
+    },
+    {
+      "date": "2025-10-31",
+      "mean_hcho": 0.0003323258589168336,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 1756,
+      "total_frp_mw": 8831.14
+    },
+    {
+      "date": "2025-11-01",
+      "mean_hcho": 0.00043650558795250006,
+      "hotspots": 0,
+      "cells": 1,
+      "fires": 2861,
+      "total_frp_mw": 17836.1
+    },
+    {
+      "date": "2025-11-02",
+      "mean_hcho": 0.0002478688596490224,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 2135,
+      "total_frp_mw": 11408.16
+    },
+    {
+      "date": "2025-11-03",
+      "mean_hcho": 0.00019665690881312634,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 2528,
+      "total_frp_mw": 14364.07
+    },
+    {
+      "date": "2025-11-04",
+      "mean_hcho": 0.00021617582290038638,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 2913,
+      "total_frp_mw": 16648.05
+    },
+    {
+      "date": "2025-11-05",
+      "mean_hcho": 0.0002993226427240523,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 3169,
+      "total_frp_mw": 14059.12
+    },
+    {
+      "date": "2025-11-06",
+      "mean_hcho": 0.00022704594286498045,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 4649,
+      "total_frp_mw": 24302.0
+    },
+    {
+      "date": "2025-11-07",
+      "mean_hcho": 0.00041742596524699634,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 4728,
+      "total_frp_mw": 20803.74
+    },
+    {
+      "date": "2025-11-08",
+      "mean_hcho": 0.00033837901985553,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 5436,
+      "total_frp_mw": 27161.13
+    },
+    {
+      "date": "2025-11-09",
+      "mean_hcho": 0.00023393727195348884,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 7026,
+      "total_frp_mw": 39317.81
+    },
+    {
+      "date": "2025-11-10",
+      "mean_hcho": 0.00035601199323680746,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 5891,
+      "total_frp_mw": 24395.38
+    },
+    {
+      "date": "2025-11-11",
+      "mean_hcho": 0.0003094689037573761,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 7531,
+      "total_frp_mw": 38644.82
+    },
+    {
+      "date": "2025-11-12",
+      "mean_hcho": 0.0004361058067960947,
+      "hotspots": 1,
+      "cells": 3,
+      "fires": 5684,
+      "total_frp_mw": 27757.7
+    },
+    {
+      "date": "2025-11-13",
+      "mean_hcho": 0.00037458869973483493,
+      "hotspots": 1,
+      "cells": 3,
+      "fires": 7069,
+      "total_frp_mw": 35343.23
+    },
+    {
+      "date": "2025-11-14",
+      "mean_hcho": 0.0004140039031966353,
+      "hotspots": 1,
+      "cells": 3,
+      "fires": 6784,
+      "total_frp_mw": 33947.76
+    },
+    {
+      "date": "2025-11-15",
+      "mean_hcho": 0.0003149743023873496,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 7740,
+      "total_frp_mw": 34630.18
+    },
+    {
+      "date": "2025-11-16",
+      "mean_hcho": 0.00021991172649622572,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 10009,
+      "total_frp_mw": 49340.39
+    },
+    {
+      "date": "2025-11-17",
+      "mean_hcho": 0.0002608126809899119,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 7342,
+      "total_frp_mw": 34233.25
+    },
+    {
+      "date": "2025-11-18",
+      "mean_hcho": 0.00039927784209512103,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 6947,
+      "total_frp_mw": 31626.96
+    },
+    {
+      "date": "2025-11-19",
+      "mean_hcho": 0.0004125557512750211,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 5929,
+      "total_frp_mw": 28825.03
+    },
+    {
+      "date": "2025-11-20",
+      "mean_hcho": 0.0004884546271088631,
+      "hotspots": 1,
+      "cells": 3,
+      "fires": 6397,
+      "total_frp_mw": 28084.76
+    },
+    {
+      "date": "2025-11-21",
+      "mean_hcho": 0.00029957138602275835,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 6934,
+      "total_frp_mw": 31325.44
+    },
+    {
+      "date": "2025-11-22",
+      "mean_hcho": 0.0002852986748958423,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 6615,
+      "total_frp_mw": 28467.52
+    },
+    {
+      "date": "2025-11-23",
+      "mean_hcho": 0.0003107515099293844,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 6456,
+      "total_frp_mw": 27154.88
+    },
+    {
+      "date": "2025-11-24",
+      "mean_hcho": 0.0003457093136093217,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 5692,
+      "total_frp_mw": 25478.4
+    },
+    {
+      "date": "2025-11-25",
+      "mean_hcho": 0.00023728691270165377,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 5993,
+      "total_frp_mw": 25497.66
+    },
+    {
+      "date": "2025-11-26",
+      "mean_hcho": 0.00019739651153674487,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 6476,
+      "total_frp_mw": 27982.11
+    },
+    {
+      "date": "2025-11-27",
+      "mean_hcho": 0.00028003727561402885,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 6103,
+      "total_frp_mw": 25963.93
+    },
+    {
+      "date": "2025-11-28",
+      "mean_hcho": 0.0002826950867714377,
+      "hotspots": 0,
+      "cells": 2,
+      "fires": 6269,
+      "total_frp_mw": 26537.59
+    },
+    {
+      "date": "2025-11-29",
+      "mean_hcho": 0.00013307043308434085,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 5243,
+      "total_frp_mw": 20928.63
+    },
+    {
+      "date": "2025-11-30",
+      "mean_hcho": 0.00021138050331218354,
+      "hotspots": 0,
+      "cells": 1,
+      "fires": 3582,
+      "total_frp_mw": 16883.84
+    },
+    {
+      "date": "2026-03-01",
+      "mean_hcho": 0.00010993034431654193,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 7180,
+      "total_frp_mw": 38041.39
+    },
+    {
+      "date": "2026-03-02",
+      "mean_hcho": 0.0002541562294425962,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 14077,
+      "total_frp_mw": 81213.3
+    },
+    {
+      "date": "2026-03-03",
+      "mean_hcho": 0.00017775564677488106,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 19523,
+      "total_frp_mw": 138646.05
+    },
+    {
+      "date": "2026-03-04",
+      "mean_hcho": 0.00013212843144592694,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 20575,
+      "total_frp_mw": 163424.67
+    },
+    {
+      "date": "2026-03-05",
+      "mean_hcho": 0.00018867482509071277,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 22109,
+      "total_frp_mw": 248033.07
+    },
+    {
+      "date": "2026-03-06",
+      "mean_hcho": 0.00029618119726380367,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 18816,
+      "total_frp_mw": 221962.88
+    },
+    {
+      "date": "2026-03-07",
+      "mean_hcho": 0.00024357398649046806,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 16555,
+      "total_frp_mw": 179034.61
+    },
+    {
+      "date": "2026-03-08",
+      "mean_hcho": 0.0002404280952744317,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 10668,
+      "total_frp_mw": 66792.3
+    },
+    {
+      "date": "2026-03-09",
+      "mean_hcho": 0.00031835608251379907,
+      "hotspots": 1,
+      "cells": 3,
+      "fires": 11140,
+      "total_frp_mw": 181195.46
+    },
+    {
+      "date": "2026-03-10",
+      "mean_hcho": 0.0004953478096067395,
+      "hotspots": 1,
+      "cells": 3,
+      "fires": 11376,
+      "total_frp_mw": 214906.11
+    },
+    {
+      "date": "2026-03-11",
+      "mean_hcho": 0.0001894538215317182,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 11550,
+      "total_frp_mw": 109719.83
+    },
+    {
+      "date": "2026-03-12",
+      "mean_hcho": 0.00017419488829999852,
+      "hotspots": 0,
+      "cells": 2,
+      "fires": 19812,
+      "total_frp_mw": 174796.91
+    },
+    {
+      "date": "2026-03-13",
+      "mean_hcho": 0.0002362567786618581,
+      "hotspots": 0,
+      "cells": 1,
+      "fires": 22304,
+      "total_frp_mw": 128926.14
+    },
+    {
+      "date": "2026-03-15",
+      "mean_hcho": 0.0002465487899099706,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 12501,
+      "total_frp_mw": 84425.57
+    },
+    {
+      "date": "2026-03-16",
+      "mean_hcho": 0.00023535276604935454,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 8044,
+      "total_frp_mw": 50265.35
+    },
+    {
+      "date": "2026-03-17",
+      "mean_hcho": 0.00019867486997840665,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 9978,
+      "total_frp_mw": 73002.86
+    },
+    {
+      "date": "2026-03-18",
+      "mean_hcho": 0.0004734571164956122,
+      "hotspots": 0,
+      "cells": 2,
+      "fires": 5827,
+      "total_frp_mw": 35751.59
+    },
+    {
+      "date": "2026-03-21",
+      "mean_hcho": 0.0002808437698449616,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 7792,
+      "total_frp_mw": 31504.51
+    },
+    {
+      "date": "2026-03-22",
+      "mean_hcho": 0.00020664070895961965,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 15491,
+      "total_frp_mw": 77709.2
+    },
+    {
+      "date": "2026-03-23",
+      "mean_hcho": 5.1815069527954396e-05,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 16071,
+      "total_frp_mw": 77849.85
+    },
+    {
+      "date": "2026-03-24",
+      "mean_hcho": 0.00020531198407777618,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 11353,
+      "total_frp_mw": 60939.52
+    },
+    {
+      "date": "2026-03-25",
+      "mean_hcho": 0.00023243012831837808,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 12741,
+      "total_frp_mw": 72776.54
+    },
+    {
+      "date": "2026-03-27",
+      "mean_hcho": 0.0001418394928137509,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 18447,
+      "total_frp_mw": 147671.31
+    },
+    {
+      "date": "2026-03-28",
+      "mean_hcho": 0.00016498342202048025,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 17163,
+      "total_frp_mw": 111281.42
+    },
+    {
+      "date": "2026-03-29",
+      "mean_hcho": 0.00016717274062303804,
+      "hotspots": 0,
+      "cells": 2,
+      "fires": 16612,
+      "total_frp_mw": 96281.77
+    },
+    {
+      "date": "2026-04-01",
+      "mean_hcho": -2.7892492549536952e-06,
+      "hotspots": 0,
+      "cells": 1,
+      "fires": 8494,
+      "total_frp_mw": 53363.7
+    },
+    {
+      "date": "2026-04-02",
+      "mean_hcho": 0.0003427416773571588,
+      "hotspots": 1,
+      "cells": 3,
+      "fires": 10133,
+      "total_frp_mw": 71472.8
+    },
+    {
+      "date": "2026-04-03",
+      "mean_hcho": 0.00019403496115966322,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 9236,
+      "total_frp_mw": 62381.95
+    },
+    {
+      "date": "2026-04-04",
+      "mean_hcho": 0.00015976429272882676,
+      "hotspots": 0,
+      "cells": 2,
+      "fires": 10020,
+      "total_frp_mw": 84131.41
+    },
+    {
+      "date": "2026-04-05",
+      "mean_hcho": 0.0002621493338345612,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 10654,
+      "total_frp_mw": 78189.67
+    },
+    {
+      "date": "2026-04-06",
+      "mean_hcho": 0.0003112170626272033,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 15783,
+      "total_frp_mw": 126208.36
+    },
+    {
+      "date": "2026-04-09",
+      "mean_hcho": 0.0002430191100555916,
+      "hotspots": 0,
+      "cells": 1,
+      "fires": 10900,
+      "total_frp_mw": 62456.3
+    },
+    {
+      "date": "2026-04-10",
+      "mean_hcho": 0.00013982104306546408,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 19391,
+      "total_frp_mw": 116117.34
+    },
+    {
+      "date": "2026-04-11",
+      "mean_hcho": 0.0002709899240566095,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 24666,
+      "total_frp_mw": 169869.77
+    },
+    {
+      "date": "2026-04-12",
+      "mean_hcho": 0.0002357473307319423,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 25085,
+      "total_frp_mw": 211016.59
+    },
+    {
+      "date": "2026-04-13",
+      "mean_hcho": 0.00020609017511958588,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 24365,
+      "total_frp_mw": 233993.04
+    },
+    {
+      "date": "2026-04-14",
+      "mean_hcho": 0.00025395722227921697,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 29530,
+      "total_frp_mw": 275497.56
+    },
+    {
+      "date": "2026-04-15",
+      "mean_hcho": 0.00018735406309912072,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 27844,
+      "total_frp_mw": 229695.37
+    },
+    {
+      "date": "2026-04-16",
+      "mean_hcho": 0.00037592676659856783,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 21368,
+      "total_frp_mw": 199148.34
+    },
+    {
+      "date": "2026-04-17",
+      "mean_hcho": 0.0003605090653393236,
+      "hotspots": 0,
+      "cells": 1,
+      "fires": 15997,
+      "total_frp_mw": 122952.31
+    },
+    {
+      "date": "2026-04-18",
+      "mean_hcho": 0.00026459587267127835,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 17163,
+      "total_frp_mw": 124542.01
+    },
+    {
+      "date": "2026-04-19",
+      "mean_hcho": 0.00035623873847968435,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 18151,
+      "total_frp_mw": 167519.56
+    },
+    {
+      "date": "2026-04-20",
+      "mean_hcho": 0.00018577357930782268,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 22077,
+      "total_frp_mw": 152782.02
+    },
+    {
+      "date": "2026-04-21",
+      "mean_hcho": 0.00018966921746529282,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 29176,
+      "total_frp_mw": 262637.71
+    },
+    {
+      "date": "2026-04-22",
+      "mean_hcho": 0.00027569332008494616,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 34249,
+      "total_frp_mw": 302553.14
+    },
+    {
+      "date": "2026-04-23",
+      "mean_hcho": 0.00020199833768678384,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 25511,
+      "total_frp_mw": 196245.78
+    },
+    {
+      "date": "2026-04-24",
+      "mean_hcho": 0.00032328334118571434,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 23913,
+      "total_frp_mw": 186824.35
+    },
+    {
+      "date": "2026-04-25",
+      "mean_hcho": 0.0003848923809860931,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 21167,
+      "total_frp_mw": 171106.49
+    },
+    {
+      "date": "2026-04-26",
+      "mean_hcho": 0.0004143911066225761,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 19438,
+      "total_frp_mw": 159296.44
+    },
+    {
+      "date": "2026-04-27",
+      "mean_hcho": 0.0002033900745630684,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 17786,
+      "total_frp_mw": 153527.41
+    },
+    {
+      "date": "2026-04-28",
+      "mean_hcho": 0.0002426171852028105,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 9028,
+      "total_frp_mw": 70585.3
+    },
+    {
+      "date": "2026-04-29",
+      "mean_hcho": 0.0002768833930199485,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 8718,
+      "total_frp_mw": 62299.24
+    },
+    {
+      "date": "2026-04-30",
+      "mean_hcho": 0.00014707743023114884,
+      "hotspots": 0,
+      "cells": 1,
+      "fires": 7302,
+      "total_frp_mw": 60378.5
+    },
+    {
+      "date": "2026-05-01",
+      "mean_hcho": 0.0004200573722084554,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 12363,
+      "total_frp_mw": 79196.06
+    },
+    {
+      "date": "2026-05-02",
+      "mean_hcho": 0.0004933195102654872,
+      "hotspots": 1,
+      "cells": 3,
+      "fires": 12886,
+      "total_frp_mw": 85863.91
+    },
+    {
+      "date": "2026-05-03",
+      "mean_hcho": 0.0002683242641680507,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 11058,
+      "total_frp_mw": 74156.72
+    },
+    {
+      "date": "2026-05-04",
+      "mean_hcho": 0.00015114556411656636,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 8207,
+      "total_frp_mw": 60949.4
+    },
+    {
+      "date": "2026-05-05",
+      "mean_hcho": 0.0001956361518229617,
+      "hotspots": 0,
+      "cells": 2,
+      "fires": 6593,
+      "total_frp_mw": 48942.35
+    },
+    {
+      "date": "2026-05-06",
+      "mean_hcho": 0.00037972273439057877,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 9551,
+      "total_frp_mw": 63205.9
+    },
+    {
+      "date": "2026-05-07",
+      "mean_hcho": 0.0003237613203335129,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 10598,
+      "total_frp_mw": 66746.35
+    },
+    {
+      "date": "2026-05-08",
+      "mean_hcho": 0.00021323948404760557,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 11046,
+      "total_frp_mw": 62907.68
+    },
+    {
+      "date": "2026-05-09",
+      "mean_hcho": 0.0002923920293961401,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 12351,
+      "total_frp_mw": 75081.58
+    },
+    {
+      "date": "2026-05-10",
+      "mean_hcho": 0.0002466993362324268,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 11321,
+      "total_frp_mw": 74838.18
+    },
+    {
+      "date": "2026-05-11",
+      "mean_hcho": 0.00033722658256892294,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 11073,
+      "total_frp_mw": 74677.23
+    },
+    {
+      "date": "2026-05-12",
+      "mean_hcho": 0.00041178660234572937,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 9336,
+      "total_frp_mw": 61051.02
+    },
+    {
+      "date": "2026-05-13",
+      "mean_hcho": 0.0003099950869900091,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 6660,
+      "total_frp_mw": 47305.55
+    },
+    {
+      "date": "2026-05-14",
+      "mean_hcho": 0.0003317774311790477,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 6339,
+      "total_frp_mw": 40922.26
+    },
+    {
+      "date": "2026-05-15",
+      "mean_hcho": 0.0004195650467702101,
+      "hotspots": 1,
+      "cells": 3,
+      "fires": 6119,
+      "total_frp_mw": 37529.5
+    },
+    {
+      "date": "2026-05-16",
+      "mean_hcho": 0.0002897803922034617,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 7988,
+      "total_frp_mw": 55878.74
+    },
+    {
+      "date": "2026-05-17",
+      "mean_hcho": 0.00025596443958666017,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 8775,
+      "total_frp_mw": 62672.64
+    },
+    {
+      "date": "2026-05-18",
+      "mean_hcho": 0.00028733117137445005,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 6394,
+      "total_frp_mw": 47286.68
+    },
+    {
+      "date": "2026-05-19",
+      "mean_hcho": 0.0002926803919098516,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 6407,
+      "total_frp_mw": 40591.7
+    },
+    {
+      "date": "2026-05-20",
+      "mean_hcho": 0.000369861304898679,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 8582,
+      "total_frp_mw": 53103.77
+    },
+    {
+      "date": "2026-05-21",
+      "mean_hcho": 0.00024235450799942534,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 9750,
+      "total_frp_mw": 68999.52
+    },
+    {
+      "date": "2026-05-22",
+      "mean_hcho": 0.0004982672015804839,
+      "hotspots": 1,
+      "cells": 3,
+      "fires": 8257,
+      "total_frp_mw": 52522.32
+    },
+    {
+      "date": "2026-05-23",
+      "mean_hcho": 0.00018555847926452146,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 7667,
+      "total_frp_mw": 50014.92
+    },
+    {
+      "date": "2026-05-24",
+      "mean_hcho": 0.00032866730537003144,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 8396,
+      "total_frp_mw": 50391.22
+    },
+    {
+      "date": "2026-05-26",
+      "mean_hcho": 0.00024178726944079805,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 8750,
+      "total_frp_mw": 55639.9
+    },
+    {
+      "date": "2026-05-27",
+      "mean_hcho": 0.00037793728180045527,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 6176,
+      "total_frp_mw": 37434.04
+    },
+    {
+      "date": "2026-05-28",
+      "mean_hcho": 0.0004400250208543694,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 6483,
+      "total_frp_mw": 40941.53
+    },
+    {
+      "date": "2026-05-29",
+      "mean_hcho": 0.00029163721964842616,
+      "hotspots": 0,
+      "cells": 2,
+      "fires": 5041,
+      "total_frp_mw": 30221.29
+    },
+    {
+      "date": "2026-05-30",
+      "mean_hcho": 0.00023025237316043985,
+      "hotspots": 0,
+      "cells": 3,
+      "fires": 3021,
+      "total_frp_mw": 18254.29
+    },
+    {
+      "date": "2026-05-31",
+      "mean_hcho": 0.0001672320922387604,
+      "hotspots": 0,
+      "cells": 1,
+      "fires": 4018,
+      "total_frp_mw": 23787.66
     }
   ],
   "scientific_caveats": [
